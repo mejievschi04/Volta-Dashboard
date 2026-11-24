@@ -18,7 +18,7 @@ class IstoricController extends Controller
     {
         try {
             $payload = \App\Support\DashboardCache::flexible(
-                'istoric:'.date('Y-m'),
+                'istoric:v2:'.date('Y-m'),
                 \App\Support\DashboardCache::ttlLive(),
                 fn () => $this->buildIndexPayload()
             );
@@ -140,6 +140,7 @@ class IstoricController extends Controller
                     'prognoza_plan_procent' => $prognozaPlanProcent,
                     'comenzi' => $comenzi,
                     'comenzi_zi' => $comenziZi,
+                    'zile_comenzi_zi' => $totalZileComenziZi,
                     'sesiuni' => $totalSesiuni,
                     'conversie' => $conversie,
                     'cec_mediu' => $cecMediu,

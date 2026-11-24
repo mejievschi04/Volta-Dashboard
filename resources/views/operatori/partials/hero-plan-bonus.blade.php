@@ -20,7 +20,7 @@
         <span class="op-hero-kpi__line op-hero-kpi__line--done"><i class="fas fa-check" aria-hidden="true"></i> Plan atins</span>
       @elseif($plan['pe_zi'] !== null)
         <span class="op-hero-kpi__line">De vândut pe zi: <strong>{{ $money($plan['pe_zi']) }}</strong></span>
-        <span class="op-hero-kpi__hint">{{ $plan['zile_ramase'] }} {{ $plan['zile_ramase'] === 1 ? 'zi lucrătoare rămasă' : 'zile lucrătoare rămase' }} (L–V)</span>
+        <span class="op-hero-kpi__hint">{{ $plan['zile_ramase'] }} {{ $plan['zile_ramase'] === 1 ? 'zi lucrătoare rămasă' : 'zile lucrătoare rămase' }} (L–S)</span>
       @else
         <span class="op-hero-kpi__line">Rămas: <strong>{{ $money($plan['rest']) }}</strong></span>
       @endif

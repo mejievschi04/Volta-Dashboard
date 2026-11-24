@@ -356,12 +356,7 @@ function aggregateRangeKpi(range) {
   const totalLivrari = sum('total_livrari_luna');
   const pickup = sum('pickup');
   const prognozaPlan = sum('prognoza_plan');
-  const zileInterval = Math.max(1, months.reduce(function (acc, ym) {
-    const date = new Date(ym + '-01T00:00:00');
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    return acc + new Date(year, month + 1, 0).getDate();
-  }, 0));
+  const zileInterval = Math.max(1, sum('zile_comenzi_zi'));
   const cecMediu = comenzi > 0 ? (vanzari / comenzi) : 0;
   const progresPlan = plan > 0 ? (vanzari / plan) * 100 : 0;
   const diferentaPlan = vanzari - plan;

@@ -364,7 +364,7 @@ class ExportPdfController extends Controller
         $prognozaPlan = $sum('prognoza_plan');
         $comenzi = $sum('comenzi');
         $sesiuni = $sum('sesiuni');
-        $zileInterval = max(1, $this->daysInMonthRange($start, $end));
+        $zileInterval = max(1, $sum('zile_comenzi_zi'));
 
         return [
             'success' => true,
@@ -384,19 +384,5 @@ class ExportPdfController extends Controller
             'sesiuni' => $sesiuni,
             'conversie' => $sesiuni > 0 ? round(($comenzi / $sesiuni) * 100, 2) : 0,
         ];
-    }
-
-    private function daysInMonthRange(string $start, string $end): int
-    {
-        $days = 0;
-        $current = \DateTime::createFromFormat('Y-m-d', $start . '-01');
-        $last = \DateTime::createFromFormat('Y-m-d', $end . '-01');
-
-        while ($current && $last && $current <= $last) {
-            $days += (int) $current->format('t');
-            $current->modify('+1 month');
-        }
-
-        return $days;
     }
 }
