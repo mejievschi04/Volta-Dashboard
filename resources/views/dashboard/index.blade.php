@@ -230,9 +230,7 @@ function animateMetric(node, from, to) {
     }
     tick(begin);
   };
-  const loader = document.querySelector('#volta-loader[open]');
-  if (loader) loader.addEventListener('close', start, { once: true });
-  else start();
+  start();
 }
 
 function getThemeBrand() {
@@ -1112,16 +1110,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (dashboardModalChart) dashboardModalChart.resize();
   });
 
-  try {
-    initChart("salesChart", "Vânzări lunare", getThemeBrand());
-    initChart("comenziLunarChart", "Comenzi", getThemeBrand());
-    initChart("conversieLunarChart", "Conversie %", "#FB7185");
-    initChart("sesiuniChart", "Total sesiuni", "#B4BCCC");
+  initChart("salesChart", "Vânzări lunare", getThemeBrand());
+  initChart("comenziLunarChart", "Comenzi", getThemeBrand());
+  initChart("conversieLunarChart", "Conversie %", "#FB7185");
+  initChart("sesiuniChart", "Total sesiuni", "#B4BCCC");
 
-    await loadVanzariTotale();
-  } finally {
-    document.dispatchEvent(new Event('volta:dashboard-ready'));
-  }
+  await loadVanzariTotale();
 });
 </script>
 @endpush

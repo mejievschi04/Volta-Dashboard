@@ -41,7 +41,6 @@
   </style>
 </head>
 <body>
-  @include('partials.volta-loader')
   <div class="app">
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar" aria-label="Meniu principal">

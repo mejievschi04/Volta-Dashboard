@@ -23,7 +23,6 @@
   <link rel="stylesheet" href="{{ asset('css/operator-glass.css') }}?v={{ filemtime(public_path('css/operator-glass.css')) }}">
 </head>
 <body class="operator-portal">
-  @include('partials.volta-loader')
   <div class="operator-app">
     <nav class="operator-nav" aria-label="Navigare principală">
       <div class="operator-nav-inner">
