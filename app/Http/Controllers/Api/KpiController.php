@@ -126,6 +126,8 @@ class KpiController extends Controller
                 'cec_mediu' => $cecMediu,
                 'total_livrari_luna' => $totalLivrariLuna,
                 'pickup' => $pickup,
+                // Zilele (fără duminici) acoperite de sync-ul 1C: baza pentru comenzi/zi și pentru comparația cu luna precedentă.
+                'zile_perioada' => $totalZilePentruComenziZi,
                 'zile_activitate' => 0,
                 'progres_zilnic' => $progresZilnic,
                 'kpi_source' => $onecSync ? 'sync' : 'sync',

@@ -163,6 +163,7 @@
   @include('partials.theme-assets')
 </head>
 <body class="mobile-analytics-layout">
+  @include('partials.volta-loader')
   <div class="mobile-shell">
     @php
       $mobileQuery = request()->only(['start', 'end']);

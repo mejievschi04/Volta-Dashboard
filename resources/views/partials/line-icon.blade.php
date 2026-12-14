@@ -1,0 +1,28 @@
+<svg class="line-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="{{ match ($icon) {
+    'home' => 'M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+    'chart-line', 'arrow-trend-up' => 'M3 18l6-7 4 3 8-9m-6 0h6v6',
+    'chart-bar' => 'M5 20V9m7 11V4m7 16v-7',
+    'history' => 'M3 4v6h6M3 10a9 9 0 1 1 .8 6M12 7v5l4 2',
+    'users', 'user-shield' => 'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1M17 4a4 4 0 0 1 0 8m2 4q3 1 3 5',
+    'truck' => 'M3 17H2V5h12v12H8m6-9h4l4 5v4h-2m-6 0h2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+    'network-wired' => 'M2 12h5l3-9 4 18 3-9h5',
+    'cog' => 'M3 7h4m5 0h9M3 17h9m5 0h4M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+    'file-contract' => 'M5 2h10l5 5v15H5ZM14 2v6h6M9 12h7m-7 4h5',
+    'mobile-screen-button' => 'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM11 18h2',
+    'comments' => 'M21 11a9 8 0 0 1-9 8q-2 0-4-.8L3 21l1.3-5.8A9 8 0 1 1 21 11ZM8 11h.1m4 0h.1m4 0h.1',
+    'code' => 'm7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+    'store' => 'M4 11v10h16V11M2 9l3-6h14l3 6q-1 5-6 1-4 4-8 0-5 4-6-1ZM10 21v-6h4v6',
+    'filter-circle-dollar' => 'M2 4h20l-8 10v5l-4 2v-7Z',
+    'bug' => 'M12 3 2 20h20ZM12 9v4m0 3v.1',
+    'cart-shopping','shopping-cart' => 'M2 4h3l3 12h11l3-9H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z',
+    'layer-group' => 'm2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+    'coins' => 'M21 6a9 3 0 1 1-18 0 9 3 0 1 1 18 0Zm0 0v12a9 3 0 0 1-18 0V6m0 6a9 3 0 0 0 18 0',
+    'receipt' => 'M5 22V3l3 2 4-2 4 2 3-2v19l-3-2-4 2-4-2ZM9 10h6m-6 4h4',
+    'percent','percentage' => 'M4 20 20 4M9 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm11 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+    'calendar-day' => 'M3 5h18v16H3ZM3 10h18M8 3v4m8-4v4',
+    'bag-shopping' => 'M4 8h16l1 13H3ZM8 10V7a4 4 0 0 1 8 0v3',
+    'box' => 'm3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M8 4l9 5',
+    'bullseye' => 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm-5 0a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 12h.1',
+  } }}"/>
+</svg>

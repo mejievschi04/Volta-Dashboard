@@ -3,7 +3,7 @@
 @section('title', auth()->check() && auth()->user()->isOperator() ? 'Setări – VOLTA STATS' : 'Setări – VOLTA')
 
 @push('styles')
-<link rel="stylesheet" href="{{ url('css/setari.css') }}">
+<link rel="stylesheet" href="{{ url('css/setari.css') }}?v={{ filemtime(public_path('css/setari.css')) }}">
 <style>
   .setari-photos-card { margin-bottom: 24px; }
   .setari-photos-hint { color: #9CA3AF; font-size: 14px; margin: 0 0 16px 0; }
@@ -25,6 +25,10 @@
 @php $isOperator = auth()->check() && auth()->user()->isOperator(); @endphp
 
 <div class="setari-wrap {{ $isOperator ? 'setari-wrap--operator' : '' }}">
+  <header class="page-heading">
+    <h1>Setări</h1>
+    <p>Profilul și securitatea contului tău.</p>
+  </header>
 @if($isOperator)
   {{-- Operator: Poze profil și copertă --}}
   @if(isset($operatorRecord) && $operatorRecord)
@@ -59,16 +63,16 @@
       @csrf
       <div class="form">
         <div class="field">
-          <label>Parola curentă</label>
-          <input type="password" name="current_password" placeholder="Introdu parola curentă" autocomplete="current-password">
+          <label for="settings-current_password">Parola curentă</label>
+          <input type="password" name="current_password" id="settings-current_password" placeholder="Introdu parola curentă" autocomplete="current-password">
         </div>
         <div class="field">
-          <label>Parola nouă</label>
-          <input type="password" name="new_password" placeholder="Introdu parola nouă" autocomplete="new-password">
+          <label for="settings-new_password">Parola nouă</label>
+          <input type="password" name="new_password" id="settings-new_password" placeholder="Introdu parola nouă" autocomplete="new-password">
         </div>
         <div class="field">
-          <label>Confirmă parola nouă</label>
-          <input type="password" name="confirm_password" placeholder="Confirmă parola nouă" autocomplete="new-password">
+          <label for="settings-confirm_password">Confirmă parola nouă</label>
+          <input type="password" name="confirm_password" id="settings-confirm_password" placeholder="Confirmă parola nouă" autocomplete="new-password">
         </div>
         <div class="field">
           <button type="submit" name="change_password" class="btn" style="width:100%">Schimbă parola</button>
@@ -84,10 +88,10 @@
 @else
   <div class="panel">
     <div class="tabs">
-      <div class="tab active" data-tab="general"><i class="fas fa-sliders-h"></i> Generale</div>
-      <div class="tab" data-tab="security"><i class="fas fa-lock"></i> Securitate</div>
+      <button type="button" class="tab active" data-tab="general" aria-controls="general" aria-pressed="true"><i class="fas fa-sliders-h"></i> Generale</button>
+      <button type="button" class="tab" data-tab="security" aria-controls="security" aria-pressed="false"><i class="fas fa-lock"></i> Securitate</button>
       @if($isDev)
-      <div class="tab" data-tab="data-refresh"><i class="fas fa-database"></i> Actualizare date</div>
+      <button type="button" class="tab" data-tab="data-refresh" aria-controls="data-refresh" aria-pressed="false"><i class="fas fa-database"></i> Actualizare date</button>
       @endif
     </div>
 
@@ -96,49 +100,51 @@
       @csrf
       <div class="form">
         <div class="field">
-          <label>Nume utilizator</label>
-          <input type="text" name="username" value="{{ Auth::user()->username }}">
+          <label for="settings-username">Nume utilizator</label>
+          <input type="text" name="username" id="settings-username" value="{{ Auth::user()->username }}">
         </div>
         <div class="field">
-          <label>Email</label>
-          <input type="email" name="email" value="{{ Auth::user()->email ?? '' }}" placeholder="email@exemplu.com">
+          <label for="settings-email">Email</label>
+          <input type="email" name="email" id="settings-email" value="{{ Auth::user()->email ?? '' }}" placeholder="email@exemplu.com">
         </div>
         <div class="field">
-          <label>Monedă</label>
-          <select name="currency">
+          <label for="settings-currency">Monedă</label>
+          <select name="currency" id="settings-currency">
             <option value="USD" {{ (Auth::user()->currency ?? 'MDL') == 'USD' ? 'selected' : '' }}>USD</option>
             <option value="EUR" {{ (Auth::user()->currency ?? 'MDL') == 'EUR' ? 'selected' : '' }}>EUR</option>
             <option value="MDL" {{ (Auth::user()->currency ?? 'MDL') == 'MDL' ? 'selected' : '' }}>MDL</option>
           </select>
         </div>
         <div class="field">
-          <label>Limba interfață</label>
-          <select name="language">
+          <label for="settings-language">Limba interfeței</label>
+          <select name="language" id="settings-language">
             <option value="Română" {{ (Auth::user()->language ?? 'Română') == 'Română' ? 'selected' : '' }}>Română</option>
             <option value="English" {{ (Auth::user()->language ?? 'Română') == 'English' ? 'selected' : '' }}>English</option>
             <option value="Русский" {{ (Auth::user()->language ?? 'Română') == 'Русский' ? 'selected' : '' }}>Русский</option>
           </select>
         </div>
         <div class="field">
-          <label>Temă interfață</label>
-          <select name="theme">
-            @foreach(\App\Support\UiTheme::THEMES as $themeKey => $themeLabel)
-              <option value="{{ $themeKey }}" {{ \App\Support\UiTheme::current() === $themeKey ? 'selected' : '' }}>{{ $themeLabel }}</option>
-            @endforeach
-          </select>
+          <label for="settings-role">Rol</label>
+          <input id="settings-role" type="text" value="{{ Auth::user()->role ?? 'User' }}" disabled>
         </div>
         <div class="field">
-          <label>Rol</label>
-          <input type="text" value="{{ Auth::user()->role ?? 'User' }}" disabled>
-        </div>
-        <div class="field">
-          <label>Țară</label>
-          <select name="country">
+          <label for="settings-country">Țară</label>
+          <select name="country" id="settings-country">
             <option value="Republica Moldova" {{ (Auth::user()->country ?? 'Republica Moldova') == 'Republica Moldova' ? 'selected' : '' }}>Republica Moldova</option>
             <option value="România" {{ (Auth::user()->country ?? 'Republica Moldova') == 'România' ? 'selected' : '' }}>România</option>
             <option value="Ucraina" {{ (Auth::user()->country ?? 'Republica Moldova') == 'Ucraina' ? 'selected' : '' }}>Ucraina</option>
           </select>
         </div>
+        <fieldset class="theme-options">
+          <legend>Tema interfeței</legend>
+          @foreach(\App\Support\UiTheme::THEMES as $themeKey => $themeLabel)
+            <label class="theme-option" data-palette="{{ $themeKey }}">
+              <span class="theme-preview" aria-hidden="true"></span>
+              <input type="radio" name="theme" value="{{ $themeKey }}" @checked(\App\Support\UiTheme::current() === $themeKey)>
+              <span>{{ $themeLabel }}</span>
+            </label>
+          @endforeach
+        </fieldset>
         <div class="field">
           <button type="submit" name="save_general" class="btn">Salvează setări</button>
         </div>
@@ -150,16 +156,16 @@
       @csrf
       <div class="form">
         <div class="field">
-          <label>Parola curentă</label>
-          <input type="password" name="current_password" placeholder="Introdu parola curentă" autocomplete="current-password">
+          <label for="settings-current_password">Parola curentă</label>
+          <input type="password" name="current_password" id="settings-current_password" placeholder="Introdu parola curentă" autocomplete="current-password">
         </div>
         <div class="field">
-          <label>Parola nouă</label>
-          <input type="password" name="new_password" placeholder="Introdu parola nouă" autocomplete="new-password">
+          <label for="settings-new_password">Parola nouă</label>
+          <input type="password" name="new_password" id="settings-new_password" placeholder="Introdu parola nouă" autocomplete="new-password">
         </div>
         <div class="field">
-          <label>Confirmă parola nouă</label>
-          <input type="password" name="confirm_password" placeholder="Confirmă parola nouă" autocomplete="new-password">
+          <label for="settings-confirm_password">Confirmă parola nouă</label>
+          <input type="password" name="confirm_password" id="settings-confirm_password" placeholder="Confirmă parola nouă" autocomplete="new-password">
         </div>
         <div class="field">
           <button type="submit" name="change_password" class="btn">Schimbă parola</button>
@@ -219,9 +225,11 @@ const tabContents = document.querySelectorAll('.tab-content');
 tabs.forEach(tab => {
   tab.addEventListener('click', () => {
     const id = tab.getAttribute('data-tab');
-    tabs.forEach(t => t.classList.remove('active'));
+    tabs.forEach(t => {
+      t.classList.toggle('active', t === tab);
+      t.setAttribute('aria-pressed', String(t === tab));
+    });
     tabContents.forEach(c => c.classList.remove('active'));
-    tab.classList.add('active');
     document.getElementById(id).classList.add('active');
   });
 });

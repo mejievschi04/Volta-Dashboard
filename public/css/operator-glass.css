@@ -1,0 +1,370 @@
+/* Navigarea portalului și profilurile de operator */
+html[data-theme] .operator-portal .operator-nav {
+  background: rgba(var(--g-panel-rgb), .88);
+  border-color: var(--g-border);
+  box-shadow: 0 6px 24px #0002;
+}
+.operator-portal .operator-nav-inner { justify-content: space-between; }
+.operator-portal .operator-nav .operator-nav-links {
+  flex: 0 1 auto;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 26px;
+  border: 1px solid var(--g-border);
+  background: #ffffff07;
+  mask-image: none;
+}
+.operator-portal .operator-nav-links a { min-height: 42px; padding-inline: 18px; }
+html[data-theme] .operator-portal .operator-nav-links a.active {
+  color: var(--g-on-accent);
+  background: var(--g-accent-fill);
+  box-shadow: inset 0 1px #ffffff88, 0 3px 14px rgba(var(--g-accent-rgb), .14);
+}
+.operator-portal .operator-nav .operator-logout button {
+  border-radius: 24px;
+  min-height: 42px;
+  padding-inline: 16px;
+}
+.operator-portal .operator-main { width: 100%; min-width: 0; padding-block: 24px 48px; }
+html[data-theme] :is(.operator-me-page, .operatori-detail-page, .operatori-page) {
+  --op-space: clamp(12px, 1.4vw, 20px);
+  --op-panel: linear-gradient(135deg, #ffffff0c, #ffffff03);
+  min-width: 0;
+  max-width: 100%;
+}
+html[data-theme] :is(.operator-me-page, .operatori-detail-page) :is(.operator-me-hero, .operatori-profile-hero) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(16px, 2vw, 30px);
+  background: radial-gradient(ellipse at 0 0, rgba(var(--g-accent-rgb), .15), transparent 56%), var(--g-surface);
+  background-position: center;
+  background-size: cover;
+}
+html[data-theme] :is(.operator-me-hero,.operatori-profile-hero)[style*="background-image"]::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #08090cef, #08090c66);
+  z-index: -1;
+}
+html[data-theme] :is(.operator-me-hero,.operatori-profile-hero) :is(.operator-me-hero__identity,.operatori-cover-inner) {
+  position: relative;
+  inset: auto;
+  transform: none;
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  min-width: 0;
+  text-align: left;
+}
+html[data-theme] :is(.operator-me-hero,.operatori-profile-hero) :is(.operator-me-avatar,.operatori-avatar) {
+  width: clamp(64px, 7vw, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+  margin: 0;
+  border: 1px solid rgba(var(--g-accent-rgb), .5);
+  box-shadow: inset 0 1px #ffffff50, 0 6px 20px #0003;
+  background-color: rgba(var(--g-accent-rgb), .12);
+  background-size: cover;
+  background-position: center;
+  color: var(--g-accent-text);
+  font-size: clamp(28px, 3vw, 44px);
+}
+html[data-theme] :is(.operator-me-hero__copy,.operatori-detail-name-wrap) { min-width: 0; padding: 0; margin: 0; }
+html[data-theme] :is(.operator-me-hero,.operatori-profile-hero) h1 {
+  margin: 0 0 6px;
+  font: 700 clamp(22px, 2.2vw, 34px)/1.12 var(--font-display);
+  letter-spacing: -.035em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.operator-portal .operator-me-link { display: inline-flex; gap: 5px; align-items: center; color: var(--g-accent-text); }
+.operator-me-link svg { width: 15px; height: 15px; }
+html[data-theme] .op-hero-kpis {
+  position: relative;
+  inset: auto;
+  flex: 1.4 1 520px;
+  max-width: 100%;
+  min-width: 0;
+  grid-auto-columns: minmax(0, 1fr);
+}
+html[data-theme] .op-hero-kpi {
+  padding: 16px;
+  gap: 6px;
+  border-radius: 20px;
+  border-color: var(--g-border);
+  background: rgba(var(--g-panel-rgb), .72);
+  overflow-wrap: anywhere;
+}
+.op-hero-kpi .op-hero-kpi__hint { display: block; color: var(--text-secondary); font-size: 12px; }
+.op-hero-kpi :is(.op-bonus__value,.op-plan__pct) { font-size: clamp(21px, 2vw, 28px); letter-spacing: -.03em; }
+.op-hero-kpi .op-plan__bar { height: 7px; border-radius: 8px; background: #ffffff19; }
+
+/* Rezumat echipă */
+.operator-portal .operator-team-kpi { margin: 0; padding: 0; }
+.operator-portal .operator-team-kpi-header { align-items: center; margin-bottom: 12px; gap: 8px; }
+.operator-portal .operator-team-kpi-heading h2 { font-size: 19px; }
+html[data-theme] .operator-team-kpi .operator-team-kpi-grid,
+html[data-theme] .main .operatori-page .operatori-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--op-space, 12px);
+  overflow: visible;
+  background: none !important;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 0;
+}
+html[data-theme] .operator-team-kpi .operator-team-kpi-grid .card,
+html[data-theme] .main .operatori-page .operatori-overview-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  gap: 6px;
+  padding: clamp(14px, 1.4vw, 22px);
+  background: var(--g-surface) !important;
+  border: 1px solid var(--g-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--g-shadow);
+}
+:is(.operator-team-kpi-grid,.operatori-overview-stat) .line-icon {
+  box-sizing: border-box;
+  height: 36px;
+  width: 36px;
+  padding: 7px;
+  border-radius: 50%;
+  color: var(--g-accent-text);
+  border: 1px solid rgba(var(--g-accent-rgb), .3);
+  background: rgba(var(--g-accent-rgb), .1);
+  margin-bottom: 4px;
+}
+html[data-theme] .operator-team-kpi-grid .card h4 { margin: 0; font-size: 13px; color: var(--text-secondary); }
+html[data-theme] .operator-team-kpi-grid .card .value,
+html[data-theme] .operatori-page .operatori-overview-stat strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(18px, 1.65vw, 26px);
+  line-height: 1.2;
+  max-width: 100%;
+  margin: 0;
+}
+.operator-team-kpi-grid .card .value { color: var(--text-primary); }
+.operator-team-kpi-grid .card .value .team-number { font-size: inherit; display: inline-flex; flex-wrap: wrap; align-items: baseline; }
+.operator-team-kpi-grid .card .value .team-unit { color: var(--text-secondary); font-size: 12px; margin-left: 4px; }
+html[data-theme] .operatori-page .operatori-overview-stat .is-name { font-size: clamp(16px,1.35vw,21px); }
+
+/* Conținut comun fișelor și paginii Datele mele */
+html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-grid,.operatori-detail-grid) {
+  display: grid;
+  grid-template-columns: minmax(238px, 24%) minmax(0, 1fr);
+  gap: var(--op-space);
+  margin-top: 0;
+}
+:is(.operator-me-grid,.operatori-detail-grid) > *,
+:is(.operator-me-main,.operatori-main-feed) > * { min-width: 0; max-width: 100%; }
+html[data-theme] .operatori-detail-page .operatori-cover--show + .operatori-detail-grid { margin-top: var(--op-space); }
+.operator-portal .operator-me-sidebar { top: 94px; }
+html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-card,.operatori-content-card,.operatori-sidebar-card) {
+  padding: clamp(14px, 1.5vw, 22px);
+  border: 1px solid var(--g-border);
+  border-radius: var(--card-radius);
+  background: var(--g-surface) !important;
+  box-shadow: var(--g-shadow);
+}
+html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-stat,.operator-me-total,.operatori-stat-row,.operatori-stat-box) {
+  min-width: 0;
+  border-radius: 15px;
+  padding: 14px;
+  border: 1px solid var(--g-border);
+  background: var(--op-panel) !important;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-stat__label,.operator-me-total__label,.operatori-stat-label) {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-stat__value,.operator-me-total__value,.operatori-stat-value) {
+  display: block;
+  white-space: normal;
+  font-size: clamp(16px,1.35vw,21px);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme] :is(.operator-me-chart-wrap,.operatori-chart-wrap) {
+  height: clamp(235px, 28vw, 345px);
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+html[data-theme] :is(.operator-me-table-wrap,.operatori-table-wrap,.operatori-detail-table-wrap) {
+  overflow-x: auto;
+  max-width: 100%;
+  background: #0001;
+  border-radius: 16px;
+}
+
+@media (max-width: 960px), (min-width: 1101px) and (max-width: 1230px) {
+  html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-grid,.operatori-detail-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .operator-portal .operator-me-sidebar { position: static; }
+  html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-stat-list,.operatori-stat-list) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr));
+    gap: 8px;
+  }
+}
+@media (max-width: 1024px) {
+  .operator-portal .operator-nav .operator-nav-links { flex-basis: 100%; justify-content: center; }
+  .operator-portal .operator-nav .operator-nav-links a { flex: 1; padding-inline: 4px; }
+  .operator-portal .operator-nav-inner { gap: 6px; }
+}
+@media (max-width: 820px) {
+  html[data-theme] .operator-team-kpi .operator-team-kpi-grid,
+  html[data-theme] .main .operatori-page .operatori-overview-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .operator-portal .operator-nav { padding: env(safe-area-inset-top) 12px 0; }
+  .operator-portal .operator-nav-inner { padding: 6px 0 10px; }
+  .operator-portal .operator-nav-brand { gap: 6px; padding: 0; }
+  .operator-portal .operator-nav .operator-nav-wordmark { font-size: 14px; }
+  .operator-portal .operator-nav .operator-nav-right { gap: 8px; }
+  .operator-portal .operator-user { display: none; }
+  .operator-portal .operator-nav .operator-nav-links a { min-height: 44px; font-size: 12px; }
+  .operator-portal .operator-main { padding: 14px 12px calc(30px + env(safe-area-inset-bottom)); }
+  html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-hero,.operatori-profile-hero) { padding: 12px; gap: 12px; }
+  html[data-theme] :is(.operator-me-hero,.operatori-profile-hero) :is(.operator-me-hero__identity,.operatori-cover-inner) { gap: 12px; }
+  html[data-theme] .op-hero-kpis { grid-auto-flow: row; gap: 8px; }
+  html[data-theme] .op-hero-kpi { padding: 12px; gap: 5px; border-radius: 16px; }
+  .operator-portal .operator-team-kpi-header { flex-direction: row; flex-wrap: wrap; }
+  .operator-portal .operator-team-kpi-grid .card .value .team-number { font-size: clamp(14px,4.3vw,19px); }
+  .operator-portal .operator-team-kpi-heading h2 { font-size: 16px; }
+  .operator-portal .operator-team-kpi-badge { padding: 6px 9px; font-size: 11px; }
+  html[data-theme] .operator-team-kpi .operator-team-kpi-grid .card,
+  html[data-theme] .main .operatori-page .operatori-overview-stat { padding: 12px; border-radius: 20px; }
+  html[data-theme] .operator-team-kpi-grid .card .value,
+  html[data-theme] .operatori-page .operatori-overview-stat strong { font-size: clamp(16px,4.6vw,21px); }
+  html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-stat-list,.operatori-stat-list,.operator-me-totals-grid,.operatori-stats-grid) {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+  }
+  html[data-theme] :is(.operator-me-page,.operatori-detail-page) :is(.operator-me-stat,.operator-me-total,.operatori-stat-row,.operatori-stat-box) {
+    padding: 11px;
+    min-height: 0;
+  }
+  :is(.operator-me-stat-list,.operatori-stat-list,.operator-me-totals-grid,.operatori-stats-grid) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .operatori-page .operatori-ranking-label strong { white-space: normal; overflow-wrap: anywhere; }
+  html[data-theme] .main .operatori-detail-page { padding: 0 0 24px; }
+  html[data-theme] .operatori-page .operatori-directory-card { padding: 0; }
+  .operatori-page .operatori-directory-card :is(.operatori-ranking-section,.operatori-table-section) { padding: 14px; }
+  .operatori-page .operatori-ranking-item { column-gap: 8px; }
+  .operatori-page .operatori-ranking-position { color: var(--g-accent-text); }
+  .operatori-detail-page .operatori-back { min-height: 44px; }
+  html[data-theme] .operatori-page .operatori-filter-panel { padding: 14px; }
+  html[data-theme] .operatori-page .operatori-filter-periods {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 8px;
+  }
+  .operatori-page .operatori-filter-periods > * { min-width: 0; }
+  .operatori-page .operatori-table-title--directory { flex-wrap: wrap; gap: 10px; }
+  .operatori-page .operatori-btn { min-height: 44px; }
+
+  /* Aceleași celule pentru afișarea pe telefon și pentru export. */
+  html[data-theme] :is(.operator-me-table-wrap,.operatori-table-wrap,.operatori-detail-table-wrap):has(.operator-me-table,.operatori-directory-table,.operatori-monthly-sales-table) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  html[data-theme] :is(.operator-main,.main) :is(.operator-me-table,.operatori-directory-table,.operatori-monthly-sales-table) {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    background: none;
+    border: 0;
+  }
+  :is(.operator-me-table,.operatori-directory-table,.operatori-monthly-sales-table) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  :is(.operator-me-table,.operatori-directory-table,.operatori-monthly-sales-table) tbody { display: grid; gap: 12px; }
+  html[data-theme] :is(.operator-me-table,.operatori-directory-table,.operatori-monthly-sales-table) tbody tr {
+    display: block;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 17px;
+    background: var(--op-panel);
+    border: 1px solid var(--g-border);
+  }
+  html[data-theme] :is(.operator-main,.main) :is(.operator-me-table,.operatori-directory-table,.operatori-monthly-sales-table) tbody tr td {
+    display: flex;
+    width: auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 6px 0;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.35;
+    background: transparent;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  html[data-theme] :is(.operator-main,.main) :is(.operator-me-table,.operatori-directory-table,.operatori-monthly-sales-table) tbody tr td:first-child {
+    padding: 0 0 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--g-border);
+    color: var(--g-accent-text);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  :is(.operator-me-table,.operatori-directory-table,.operatori-monthly-sales-table) td[data-label]::before {
+    content: attr(data-label);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  :is(.operator-me-stat-list,.operatori-stat-list) > :nth-child(-n+2),
+  :is(.operator-me-totals-grid,.operatori-stats-grid) > :nth-child(-n+3) { grid-column: 1 / -1; }
+  .operator-portal .operator-team-kpi-heading h2 { font-size: 15px; }
+  .operator-portal .operator-team-kpi-badge { padding-inline: 6px; }
+}

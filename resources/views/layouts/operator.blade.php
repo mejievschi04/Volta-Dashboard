@@ -5,7 +5,7 @@
 <html lang="ro" data-theme="{{ $uiTheme }}">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>@yield('title', 'Datele mele – VOLTA STATS')</title>
   <link rel="icon" type="image/png" href="{{ asset('images/volta-logo.png') }}">
@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/plugins/monthSelect/style.css">
   <link rel="stylesheet" href="{{ asset('css/volta-date-inputs.css') }}">
   @stack('styles')
+  @include('partials.theme-assets')
+  <link rel="stylesheet" href="{{ asset('css/operator-glass.css') }}?v={{ filemtime(public_path('css/operator-glass.css')) }}">
 </head>
 <body class="operator-portal">
+  @include('partials.volta-loader')
   <div class="operator-app">
     <nav class="operator-nav" aria-label="Navigare principală">
       <div class="operator-nav-inner">
@@ -35,18 +38,18 @@
         </a>
         <div class="operator-nav-links">
           <a href="{{ route('datele-mele') }}" class="{{ request()->routeIs('datele-mele') ? 'active' : '' }}" title="Datele mele" @if(request()->routeIs('datele-mele')) aria-current="page" @endif>
-            <i class="fas fa-chart-bar" aria-hidden="true"></i><span>Datele mele</span>
+            @include('partials.line-icon', ['icon' => 'chart-bar'])<span>Datele mele</span>
           </a>
           <a href="{{ route('livrari') }}" class="{{ request()->routeIs('livrari*') ? 'active' : '' }}" title="Livrări" @if(request()->routeIs('livrari*')) aria-current="page" @endif>
-            <i class="fas fa-truck" aria-hidden="true"></i><span>Livrări</span>
+            @include('partials.line-icon', ['icon' => 'truck'])<span>Livrări</span>
           </a>
           <a href="{{ route('setari') }}" class="{{ request()->routeIs('setari') ? 'active' : '' }}" title="Setări" @if(request()->routeIs('setari')) aria-current="page" @endif>
-            <i class="fas fa-cog" aria-hidden="true"></i><span>Setări</span>
+            @include('partials.line-icon', ['icon' => 'cog'])<span>Setări</span>
           </a>
         </div>
         <div class="operator-nav-right">
           <div class="operator-user">
-            <div class="operator-user-avatar" aria-hidden="true">{{ Auth::check() ? strtoupper(substr(Auth::user()->username, 0, 1)) : 'U' }}</div>
+            <div class="operator-user-avatar" aria-hidden="true">{{ Auth::check() ? mb_strtoupper(mb_substr(Auth::user()->username, 0, 1)) : 'U' }}</div>
             <div class="operator-user-info">
               <div class="operator-user-name">{{ Auth::check() ? Auth::user()->username : 'User' }}</div>
               <div class="operator-user-role">{{ Auth::check() ? (Auth::user()->role ?? 'Operator') : '' }}</div>

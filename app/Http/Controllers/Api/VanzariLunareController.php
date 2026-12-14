@@ -37,7 +37,7 @@ class VanzariLunareController extends Controller
             $onecByMonth = collect();
 
             try {
-                $onecByMonth = OnecKpiSync::selectRaw(DbDate::month('period_start') . ' as month, vanzari_fara_tva, nr_comenzi')
+                $onecByMonth = OnecKpiSync::selectRaw(DbDate::month('period_start') . ' as month, vanzari_fara_tva, vanzari_cu_tva, profit, nr_comenzi')
                     ->orderByDesc('created_at')
                     ->get()
                     ->unique('month')
@@ -120,6 +120,8 @@ class VanzariLunareController extends Controller
                     'luna' => $monthKey,
                     'luna_label' => $label,
                     'vanzari' => $vanzariVal,
+                    'vanzari_cu_tva' => $onec ? floatval($onec->vanzari_cu_tva) : 0,
+                    'profit' => $onec ? floatval($onec->profit) : 0,
                     'plan' => $planValoare,
                     'comenzi' => $comenziVal,
                     'sesiuni' => $totalSesiuni,

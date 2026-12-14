@@ -264,7 +264,10 @@
 
 @section('content')
 <div class="trafic-page-shell">
-  <p class="trafic-page-lead">Monitorizează sursele de trafic și sincronizează datele GA4 în același format vizual cu restul dashboard-ului.</p>
+  <header class="page-heading">
+    <h1>Trafic</h1>
+    <p>Vizite pe surse de trafic din Google Analytics.</p>
+  </header>
 
   <div class="trafic-toolbar">
     <form method="get" action="{{ route('trafic') }}" id="traficFilterForm" class="trafic-filters">
@@ -335,7 +338,7 @@
 
 <!-- Grafic principal -->
 <div class="card mb-4 trafic-card" style="min-height: 500px;">
-  <h5 class="card-title trafic-section-title"><i class="fas fa-chart-line" aria-hidden="true"></i>Overview - toate sursele</h5>
+  <h5 class="card-title trafic-section-title"><i class="fas fa-chart-line" aria-hidden="true"></i>Evoluția vizitelor</h5>
   <div style="position: relative; height: 450px;">
     <canvas id="trafficChart" style="max-height: 450px; width: 100% !important;"></canvas>
   </div>

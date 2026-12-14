@@ -300,18 +300,21 @@ body.operator-portal {
   }
 }
 
-@media (max-width: 400px) {
-  .operator-portal .operator-nav-links a span {
-    display: none;
+@media (max-width: 640px) {
+  .operator-portal .operator-nav-links {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .operator-portal .operator-nav-links a {
-    padding: 10px 14px;
-  }
-
-  .operator-portal .operator-nav-links a i {
-    margin: 0;
-    font-size: 16px;
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    font-size: 12px;
   }
 }
 

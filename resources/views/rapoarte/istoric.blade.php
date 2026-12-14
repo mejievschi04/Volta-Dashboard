@@ -6,14 +6,10 @@
 
 @section('content')
 <div class="istoric-page">
-  <p class="rapoarte-lead">
-    Evoluție pe luni: filtrează după an, lună sau interval de luni, caută în etichete, apoi explorează KPI-urile agregate, graficele și tabelul detaliat.
-  </p>
-
-  <p class="kpi-source-badge istoric-source-hint">
-    <i class="fas fa-database" aria-hidden="true"></i>
-    Iconița verde lângă lună marchează o lună cu date complete.
-  </p>
+  <header class="page-heading">
+    <h1>Istoric</h1>
+    <p><i class="fas fa-database" aria-hidden="true"></i> Simbolul verde indică lunile cu date complete.</p>
+  </header>
 
   <div class="istoric-filters-grid">
     <div class="month-selector-modern">
@@ -49,7 +45,7 @@
     <div class="month-selector-modern">
       <div class="month-selector-wrapper">
         <i class="fas fa-calendar-plus" aria-hidden="true"></i>
-        <label for="filterLunaStart">Interval (de la)</label>
+        <label for="filterLunaStart">De la</label>
         <select id="filterLunaStart" class="dashboard-month-select">
           <option value="">Toate lunile</option>
         </select>
@@ -58,7 +54,7 @@
     <div class="month-selector-modern">
       <div class="month-selector-wrapper">
         <i class="fas fa-calendar-minus" aria-hidden="true"></i>
-        <label for="filterLunaEnd">Interval (până la)</label>
+        <label for="filterLunaEnd">Până la</label>
         <select id="filterLunaEnd" class="dashboard-month-select">
           <option value="">Toate lunile</option>
         </select>

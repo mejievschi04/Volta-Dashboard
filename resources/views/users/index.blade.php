@@ -3,14 +3,14 @@
 @section('title', 'Utilizatori – VOLTA')
 
 @section('content')
-<div style="padding: 20px; width: 100%; box-sizing: border-box;">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-    <div>
-      <h1 style="color: #FFEE00; margin: 0; font-size: 32px; font-weight: 800;">Utilizatori</h1>
-      <p style="color: #9CA3AF; margin: 5px 0 0 0; font-size: 14px;">Gestionare utilizatori și permisiuni</p>
-    </div>
+<div class="users-directory">
+  <div class="users-toolbar">
+    <header class="page-heading">
+      <h1>Utilizatori</h1>
+      <p>Conturi și permisiuni de acces.</p>
+    </header>
     @if(auth()->check() && auth()->user()->isDev())
-    <a href="{{ route('users.create') }}" style="background: linear-gradient(135deg, #FFEE00 0%, #FFEE00 100%); color: #000; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.35); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 18px rgba(0,0,0,0.45)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.35)'">
+    <a href="{{ route('users.create') }}" class="btn">
       <i class="fas fa-user-plus"></i> Adaugă Utilizator
     </a>
     @endif
@@ -29,11 +29,11 @@
   @endif
 
   @if(count($users) > 0)
-  <div class="operator-card" style="background: linear-gradient(135deg, #1F2937 0%, #1F2937 100%); border: 1px solid rgba(255, 238, 0, 0.3); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); width: 100%; box-sizing: border-box;">
+  <div class="operator-card">
     <div style="overflow-x: auto; width: 100%;">
       <table id="usersTable" style="width: 100%; border-collapse: collapse; min-width: 100%;">
         <thead>
-          <tr style="background: linear-gradient(135deg, #FFEE00 0%, #FFEE00 100%); color: #000;">
+          <tr>
             <th style="padding: 16px; text-align: left; border-bottom: 2px solid rgba(0, 0, 0, 0.2); font-weight: 700;">
               <i class="fas fa-user" style="margin-right: 8px;"></i>Username
             </th>
@@ -115,7 +115,7 @@
     </div>
   </div>
   @else
-  <div class="operator-card" style="margin-bottom: 30px; padding: 60px 20px; background: linear-gradient(135deg, #1F2937 0%, #1F2937 100%); border: 2px dashed rgba(255, 255, 255, 0.1);">
+  <div class="operator-card" style="padding: 60px 20px">
     <div style="text-align: center;">
       <i class="fas fa-users" style="font-size: 64px; color: #9CA3AF; margin-bottom: 20px; display: block;"></i>
       <p style="color: #9CA3AF; font-size: 18px; margin: 0 0 20px 0;">Nu există utilizatori în sistem momentan.</p>

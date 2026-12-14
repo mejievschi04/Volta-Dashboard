@@ -12,3 +12,4 @@
 @if($recolored)
   <script src="{{ asset('js/theme-recolor.js') }}?v={{ @filemtime(public_path('js/theme-recolor.js')) ?: 0 }}"></script>
 @endif
+<script defer src="{{ asset('js/volta-glass.js') }}?v={{ filemtime(public_path('js/volta-glass.js')) }}"></script>

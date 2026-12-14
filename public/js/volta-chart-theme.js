@@ -146,8 +146,8 @@
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: "index", intersect: false },
-      animation: {
-        duration: m ? 520 : 1100,
+      animation: global.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : {
+        duration: m ? 460 : 680,
         easing: "easeOutCubic",
       },
       layout: {

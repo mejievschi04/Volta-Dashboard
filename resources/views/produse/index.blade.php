@@ -3,10 +3,10 @@
 @section('title', 'Produse – VOLTA')
 
 @section('content')
-<div style="padding: 20px;">
-  <h1 style="color: #fff; margin-bottom: 20px;">Produse</h1>
-  <p style="color: #999;">Lista produselor va fi afișată aici.</p>
-</div>
+<header class="page-heading">
+  <h1>Produse</h1>
+  <p>Lista produselor va fi afișată aici.</p>
+</header>
 @endsection
 
 @push('styles')

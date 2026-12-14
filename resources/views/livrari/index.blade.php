@@ -1519,9 +1519,10 @@
 
 @section('content')
 <div class="livrari-page livrari-page--modern {{ $isAdmin ? 'livrari-page--admin' : '' }} {{ !$isAdmin ? 'livrari-page--operator' : '' }}">
-  <p class="rapoarte-lead livrari-page-lead">
-    {{ $isAdmin ? 'Toate livrările și KPI per operator, în același format vizual ca Dashboard/Rapoarte.' : 'Adaugă și vizualizează livrările tale, cu filtre rapide și tabel unificat.' }}
-  </p>
+  <header class="page-heading">
+    <h1>Livrări</h1>
+    <p>{{ $isAdmin ? 'Urmărește livrările și rezultatele pe operator.' : 'Adaugă și verifică livrările tale.' }}</p>
+  </header>
 
   @php
     $filters = $filters ?? ['luna' => '', 'operator_id' => '', 'locatie' => '', 'cauta' => '', 'fara_raion' => '', 'data' => '', 'data_de_la' => '', 'data_pana' => ''];
@@ -1549,12 +1550,11 @@
     <h2><i class="fas fa-filter"></i> Filtre și căutare</h2>
 
     <div class="livrari-filters-block">
-      <span class="livrari-filters-block-title">Perioadă</span>
       <div class="livrari-filters-row">
         <div class="livrari-perioada-wrap">
-          <label for="livrari_perioada_input">Interval date</label>
+          <label for="livrari_perioada_input">Perioadă</label>
           <div class="livrari-perioada-field" id="livrariPerioadaTrigger">
-            <input type="text" id="livrari_perioada_input" readonly placeholder="Click pentru a alege perioada..." value="{{ isset($filters['data_de_la']) && isset($filters['data_pana']) && $filters['data_de_la'] !== '' && $filters['data_pana'] !== '' ? \Carbon\Carbon::parse($filters['data_de_la'])->format('d.m.Y') . ' – ' . \Carbon\Carbon::parse($filters['data_pana'])->format('d.m.Y') : '' }}">
+            <input type="text" id="livrari_perioada_input" readonly placeholder="Alege perioada" value="{{ isset($filters['data_de_la']) && isset($filters['data_pana']) && $filters['data_de_la'] !== '' && $filters['data_pana'] !== '' ? \Carbon\Carbon::parse($filters['data_de_la'])->format('d.m.Y') . ' – ' . \Carbon\Carbon::parse($filters['data_pana'])->format('d.m.Y') : '' }}">
             <span class="livrari-perioada-icon"><i class="fas fa-calendar-alt"></i></span>
           </div>
           <input type="hidden" name="data_de_la" id="data_de_la" value="{{ $filters['data_de_la'] ?? '' }}">
@@ -1570,7 +1570,6 @@
     </div>
 
     <div class="livrari-filters-block">
-      <span class="livrari-filters-block-title">Alte filtre</span>
       <div class="livrari-filters-row">
         <div class="livrari-search-wrap livrari-filter-item">
           <label for="cauta">Căutare</label>

@@ -10,14 +10,11 @@
     </a>
   </div>
 
-  <div style="background: linear-gradient(135deg, #1F2937 0%, #1F2937 100%); border-radius: 16px; padding: 32px; border: 1px solid rgba(255, 238, 0, 0.2); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);">
-    <h1 style="color: #ffee00; margin: 0 0 12px 0; font-size: 28px; font-weight: 800; display: flex; align-items: center; gap: 12px;">
-      <i class="fas fa-file-excel" style="font-size: 32px;"></i>
-      Încarcă Vânzări din Excel
-    </h1>
-    <p style="color: #9ca3af; margin: 0 0 32px 0; font-size: 14px;">
-      Operator: <strong style="color: #fff;">{{ $operator->nume }}</strong>
-    </p>
+  <div class="operator-card upload-sales">
+    <header class="page-heading">
+      <h1>Încarcă vânzări din Excel</h1>
+      <p>{{ $operator->nume }}</p>
+    </header>
 
     <!-- Instructions -->
     <div style="background: var(--brand-10); border: 1px solid var(--brand-30); border-radius: 12px; padding: 20px; margin-bottom: 24px;">

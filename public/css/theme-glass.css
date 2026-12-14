@@ -15,15 +15,13 @@ html[data-theme="dark"] {
   --g-accent-solid: #ffee00;
   --g-on-accent: #0b0f1a;
   --g-tint-rgb: 170, 190, 230;
-  --g-bg-0: #060912;
-  --g-bg-1: #0b1020;
-  --g-spot-1: rgba(255, 238, 0, 0.045);
-  --g-spot-2: rgba(80, 110, 200, 0.09);
-  --g-panel-rgb: 14, 17, 30;
+  --g-bg-0: #090a0c;
+  --g-bg-1: #1b1c20;
+  --g-panel-rgb: 18, 19, 22;
 }
 
 html[data-theme="dark-red"] {
-  --g-accent-text: #f25c69;
+  --g-accent-text: #ffadb4;
   --g-accent-rgb: 225, 45, 60;
   --g-accent-fill: linear-gradient(120deg, #d11a2a 0%, #a50f1d 100%);
   --g-accent-solid: #c1121f;
@@ -31,8 +29,6 @@ html[data-theme="dark-red"] {
   --g-tint-rgb: 235, 190, 200;
   --g-bg-0: #0c0809;
   --g-bg-1: #150d10;
-  --g-spot-1: rgba(193, 18, 31, 0.08);
-  --g-spot-2: rgba(120, 40, 70, 0.08);
   --g-panel-rgb: 22, 13, 16;
 
   --brand: #f25c69;
@@ -54,8 +50,6 @@ html[data-theme="neon-glass"] {
   --g-tint-rgb: 170, 200, 235;
   --g-bg-0: #04050d;
   --g-bg-1: #080a18;
-  --g-spot-1: rgba(45, 212, 232, 0.07);
-  --g-spot-2: rgba(146, 128, 236, 0.08);
   --g-panel-rgb: 12, 14, 28;
 }
 
@@ -63,14 +57,28 @@ html[data-theme="neon-glass"] {
 html[data-theme] {
   color-scheme: dark;
 
-  --g-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.025) 100%);
-  --g-surface-strong: linear-gradient(160deg, rgba(var(--g-panel-rgb), 0.97) 0%, rgba(var(--g-panel-rgb), 0.99) 100%);
-  --g-border: rgba(var(--g-tint-rgb), 0.11);
-  --g-border-strong: rgba(var(--g-tint-rgb), 0.2);
-  --g-border-hover: rgba(var(--g-accent-rgb), 0.35);
-  --g-blur: blur(16px) saturate(130%);
-  --g-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.32);
-  --g-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.4);
+  --text-primary: #f6f8ff;
+  --text-secondary: #dae3f3;
+  --text-tertiary: #c5d0e4;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --card-radius: 24px;
+  --g-border: rgb(255 255 255 / 19%);
+  --g-surface:
+    radial-gradient(100% 130% at 0 0, rgb(255 255 255 / 12%), transparent 58%),
+    linear-gradient(145deg, rgb(255 255 255 / 5%), transparent 62%, rgb(255 255 255 / 7%)),
+    rgba(var(--g-panel-rgb), .46);
+  --g-blur: blur(12px) saturate(135%);
+  --g-chart-blur: blur(26px) saturate(110%);
+  --g-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 27%),
+    inset 1px 0 0 rgb(255 255 255 / 8%),
+    inset 0 -1px 1px rgb(255 255 255 / 10%),
+    0 10px 28px rgb(2 8 24 / 22%);
+  --g-shadow-hover: var(--g-shadow);
+  --g-border-hover: rgb(255 255 255 / 36%);
+  --g-surface-strong: linear-gradient(150deg, rgb(255 255 255 / 9%), transparent 62%), rgb(var(--g-panel-rgb));
+  --g-border-strong: rgb(255 255 255 / 25%);
+  --g-field: rgba(var(--g-panel-rgb), .52);
 
   --bg-secondary: rgba(255, 255, 255, 0.045);
   --bg-tertiary: rgba(255, 255, 255, 0.07);
@@ -80,13 +88,11 @@ html[data-theme] {
   --border-secondary: rgba(var(--g-tint-rgb), 0.2);
   --border-light: rgba(255, 255, 255, 0.06);
 
-  --card-radius: 16px;
   --radius-lg: 14px;
   --glow: none;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
   --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.42);
-  --font-display: "Space Grotesk", "Noto Sans", system-ui, sans-serif;
 
   background-color: var(--g-bg-0);
 }
@@ -96,6 +102,7 @@ html[data-theme] body {
   background: transparent;
 }
 
+/* Obsidian — grafit mat și lumină aurie difuză la marginile sticlei. */
 html[data-theme]::before {
   content: "";
   position: fixed;
@@ -103,9 +110,19 @@ html[data-theme]::before {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(50vw 50vw at 105% 0%, var(--g-spot-1), transparent 65%),
-    radial-gradient(60vw 60vw at 40% 120%, var(--g-spot-2), transparent 65%),
-    linear-gradient(160deg, var(--g-bg-0) 0%, var(--g-bg-1) 55%, var(--g-bg-0) 100%);
+    radial-gradient(ellipse 49% 57% at 85% -8%, #ffe5ae52, #e5ad4e21 44%, transparent 85%),
+    radial-gradient(ellipse 43% 62% at 8% 106%, #e3a84b32, transparent 78%),
+    radial-gradient(ellipse 54% 86% at 108% 99%, #aeb7ca22, transparent 74%),
+    linear-gradient(136deg, var(--g-bg-1), var(--g-bg-0) 48%, #121315);
+}
+
+@media (orientation: portrait) {
+  html[data-theme]::before {
+    background:
+      radial-gradient(ellipse 90% 39% at 100% 0%, #ffd78740, transparent 86%),
+      radial-gradient(ellipse 82% 45% at -10% 85%, #e2ab5426, transparent 85%),
+      linear-gradient(150deg, var(--g-bg-1), var(--g-bg-0) 55%, #17181b);
+  }
 }
 
 /* Logo Volta în roșul temei Dark Red */
@@ -121,8 +138,8 @@ html[data-theme] ::selection {
 }
 
 /* ---------- Tipografie ---------- */
-html[data-theme] .main h1,
-html[data-theme] .main h2,
+html[data-theme] :is(.main, .operator-main) h1,
+html[data-theme] :is(.main, .operator-main) h2,
 html[data-theme] .ma-hero__title,
 html[data-theme] .logo h1,
 html[data-theme] .login-logo h1,
@@ -137,7 +154,7 @@ html[data-theme] .raport-lunar-num {
 html[data-theme] .ma-kicker { color: var(--g-accent-text); }
 
 html[data-theme] .main,
-html[data-theme] .main *,
+html[data-theme] :is(.main, .operator-main) *,
 html[data-theme] .sidebar,
 html[data-theme] .sidebar *,
 html[data-theme] .login-box,
@@ -161,9 +178,9 @@ html[data-theme] .ma-muted {
 
 /* ---------- Sidebar ---------- */
 html[data-theme] .sidebar {
-  background: linear-gradient(180deg, rgba(var(--g-panel-rgb), 0.82) 0%, rgba(var(--g-panel-rgb), 0.9) 100%);
+  background: linear-gradient(160deg, rgb(255 255 255 / 10%), transparent 50%), rgba(var(--g-panel-rgb), .65);
   border-right: 1px solid var(--g-border);
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--g-shadow);
   -webkit-backdrop-filter: var(--g-blur);
   backdrop-filter: var(--g-blur);
 }
@@ -227,7 +244,7 @@ html[data-theme] .operatori-card-dezactivati,
 html[data-theme] .operatori-directory-card,
 html[data-theme] .operatori-filter-panel,
 html[data-theme] .operatori-stat-box,
-html[data-theme] .operatori-overview-stat,
+html[data-theme] .operatori-overview-grid,
 html[data-theme] .operator-me-card,
 html[data-theme] .operator-me-stat,
 html[data-theme] .livrari-card,
@@ -240,6 +257,11 @@ html[data-theme] .raport-lunar-stat,
 html[data-theme] .raport-lunar-toolbar-card,
 html[data-theme] .setari-1c-block,
 html[data-theme] .istoric-empty,
+html[data-theme] .mobile-shell__topbar,
+html[data-theme] .trafic-raport-card,
+html[data-theme] .trafic-toolbar,
+html[data-theme] .rapoarte-filters,
+html[data-theme] .login-box,
 html[data-theme] .raport-lunar-empty {
   background: var(--g-surface);
   border: 1px solid var(--g-border);
@@ -268,6 +290,10 @@ html[data-theme] .raport-lunar-stat:hover,
 html[data-theme] .operator-me-stat:hover {
   border-color: var(--g-border-hover);
   box-shadow: var(--g-shadow-hover);
+}
+
+html[data-theme] :is(.chart-container, .trafic-card, .livrari-overview-chart, .ma-card:has(canvas)) {
+  --g-blur: var(--g-chart-blur);
 }
 
 html[data-theme] .chart-container {
@@ -362,24 +388,24 @@ html[data-theme] .evolutie-chip.is-active {
 }
 
 /* ---------- Câmpuri ---------- */
-html[data-theme] .main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
-html[data-theme] .main select,
-html[data-theme] .main textarea {
-  background-color: rgba(255, 255, 255, 0.04);
+html[data-theme] :is(.main, .operator-main) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
+html[data-theme] :is(.main, .operator-main) select,
+html[data-theme] :is(.main, .operator-main) textarea {
+  background-color: var(--g-field);
   border-color: var(--g-border-strong);
   color: var(--text-primary);
   box-shadow: none;
 }
 
-html[data-theme] .main input::placeholder,
-html[data-theme] .main textarea::placeholder {
+html[data-theme] :is(.main, .operator-main) input::placeholder,
+html[data-theme] :is(.main, .operator-main) textarea::placeholder {
   color: var(--text-tertiary);
   opacity: 0.85;
 }
 
-html[data-theme] .main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
-html[data-theme] .main select:focus,
-html[data-theme] .main textarea:focus {
+html[data-theme] :is(.main, .operator-main) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
+html[data-theme] :is(.main, .operator-main) select:focus,
+html[data-theme] :is(.main, .operator-main) textarea:focus {
   outline: none;
   border-color: rgba(var(--g-accent-rgb), 0.65);
   box-shadow: 0 0 0 3px rgba(var(--g-accent-rgb), 0.14);
@@ -410,17 +436,24 @@ html[data-theme] input[type="range"] {
 }
 
 /* ---------- Tabele ---------- */
-html[data-theme] .main table thead,
-html[data-theme] .main table thead tr,
-html[data-theme] .main table thead th,
+html[data-theme] :is(.main, .operator-main) table {
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme] :is(.main, .operator-main) table thead,
+html[data-theme] :is(.main, .operator-main) table thead tr {
+  background: transparent;
+}
+
+html[data-theme] :is(.main, .operator-main) table thead th,
 html[data-theme] .operatori-table-yellow thead tr {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--g-field);
   color: var(--text-secondary);
   border-bottom: 1px solid var(--g-border-strong);
   letter-spacing: 0.05em;
 }
 
-html[data-theme] .main table tbody tr:hover td {
+html[data-theme] :is(.main, .operator-main) table tbody tr:hover td {
   background: rgba(255, 255, 255, 0.035);
 }
 
@@ -454,8 +487,8 @@ html[data-theme] .dashboard-chart-modal__panel,
 html[data-theme] .modal-content {
   background: var(--g-surface-strong);
   border: 1px solid var(--g-border-strong);
-  border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  border-radius: var(--card-radius);
+  box-shadow: var(--g-shadow), 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- Calendar ---------- */
@@ -492,14 +525,6 @@ html[data-theme] ::-webkit-scrollbar-thumb {
 }
 
 /* ---------- Login ---------- */
-html[data-theme] .login-box {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border: 1px solid var(--g-border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px rgba(0, 0, 0, 0.5);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
-  backdrop-filter: blur(20px) saturate(130%);
-}
-
 html[data-theme] .input-group input {
   background: rgba(255, 255, 255, 0.04);
   border-color: var(--g-border-strong);
@@ -513,13 +538,581 @@ html[data-theme] .input-group input:focus {
 html[data-theme] .input-group input:focus ~ .input-icon { color: var(--g-accent-text); }
 html[data-theme] .input-focus-line { background: var(--g-accent-solid); }
 
-@media (prefers-reduced-transparency: reduce) {
-  html[data-theme] .card,
-  html[data-theme] .ma-card,
-  html[data-theme] .ma-kpi,
-  html[data-theme] .sidebar {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: rgb(var(--g-panel-rgb));
+/* Bare de filtrare și controale în interiorul panourilor. */
+html[data-theme] :is(.rapoarte-filters, .trafic-toolbar) {
+  padding: clamp(12px, 1.5vw, 22px);
+}
+
+html[data-theme] :is(.istoric-filters-grid, .rapoarte-periods-grid, .trafic-filters) .month-selector-modern {
+  min-width: 0;
+  margin: 0;
+}
+
+html[data-theme] .month-selector-wrapper .dashboard-month-select {
+  min-width: 0;
+  padding-inline: 10px 32px;
+  text-overflow: ellipsis;
+}
+
+html[data-theme] .istoric-filters-grid {
+  gap: 14px;
+}
+
+html[data-theme] .trafic-card + .row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  overflow: visible;
+}
+
+@media (min-width: 1580px) {
+  html[data-theme] .trafic-card + .row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+}
+
+@media (max-width: 700px) {
+  html[data-theme] .trafic-card + .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+  html[data-theme] .row .trafic-source-card {
+    padding: 14px;
+    overflow-wrap: anywhere;
+  }
+}
+
+html[data-theme] :is(.main, .operator-main) :is(.btn, .ma-btn, .ma-period__chip, .trafic-action-btn, .livrari-preset-btn, .operatori-btn-primary, .operatori-btn-secondary) {
+  border-radius: 999px;
+}
+
+html[data-theme] :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--g-accent-text);
+  outline-offset: 2px;
+}
+
+/* Aceste pagini au fundaluri locale cu !important. */
+html[data-theme] :is(.operatori-card, .operatori-filter-panel, .operatori-directory-card, .operatori-sidebar-card, .operatori-content-card, .operatori-card-dezactivati),
+html[data-theme] .trafic-subpage :is(.stats-general-card, .section, .analiza-menu, .no-selection) {
+  background: var(--g-surface) !important;
+  border-color: var(--g-border) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--g-shadow) !important;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html[data-theme] {
+    --g-surface: #192235;
+    --g-field: #111827;
+    --g-blur: none;
+    --g-chart-blur: none;
+  }
+  html[data-theme]::before { background: var(--g-bg-0); }
+  html[data-theme] .sidebar { background: rgb(var(--g-panel-rgb)); }
+}
+
+/* Ierarhie comună pentru paginile de analiză și administrare */
+html[data-theme] .page-heading { margin: 4px 0 22px; }
+html[data-theme] :is(.page-heading h1, .ma-hero__title) {
+  font: 700 clamp(1.65rem, 2.45vw, 2.25rem)/1.15 var(--font-display);
+  letter-spacing: -.035em;
+  color: var(--text-primary);
+  margin: 0;
+  text-transform: none;
+}
+.page-heading > p {
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.page-heading .fa-database { color: #72edb5; }
+.report-method { font-size: 14px; max-width: 75ch; line-height: 1.6; }
+.report-method summary { cursor: pointer; color: var(--g-accent-text); margin-top: 8px; width: fit-content; }
+.report-method p { margin-top: 8px; }
+.users-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+html[data-theme] .users-toolbar .btn { padding: 12px 18px; text-decoration: none; }
+
+html[data-theme] :is(.ma-kpi, .operator-me-stat, .raport-lunar-stat, .operatori-stat-box, .livrari-overview-card, .istoric-stat-grid .card, .comparare-kpi-grid .card) {
+  border-radius: 18px;
+  padding: clamp(15px, 1.4vw, 22px);
+}
+html[data-theme] :is(.ma-kpi__value, .operatori-overview-stat strong, .raport-lunar-stat__value, .card .value) {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+html[data-theme] :is(.ma-section__head h2, .chart-container h3, .trafic-section-title, .livrari-card h2, .raport-lunar-panel h2) {
+  font: 650 clamp(1rem, 1.35vw, 1.22rem)/1.35 var(--font-display);
+  text-transform: none;
+  letter-spacing: -.02em;
+  color: var(--text-primary);
+}
+html[data-theme] :is(.ma-kpi__label, .raport-lunar-stat__label, .raport-lunar-toolbar__label, .livrari-filters-block-title, .setari-wrap .field label, .trafic-source-card h5, .ma-field label) {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+html[data-theme] :is(.main, .operator-main) table thead th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+  padding-block: 13px;
+}
+html[data-theme] :is(.main, .operator-main) table tbody td { padding-block: 12px; }
+html[data-theme] :is(.comparare-table-wrap, .ma-table-wrap, .livrari-table-wrap, .raport-lunar-table-shell, .operatori-table-wrap) {
+  border-radius: 16px;
+  border: 1px solid var(--border-secondary);
+}
+
+/* Selectoare cu eticheta deasupra valorii */
+html[data-theme] .istoric-filters-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.35fr);
+  padding: 16px;
+  background: var(--g-surface);
+  box-shadow: var(--g-shadow);
+  border: 1px solid var(--g-border);
+  border-radius: var(--card-radius);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+}
+html[data-theme] :is(.istoric-filters-grid, .rapoarte-periods-grid, .trafic-filters) .month-selector-wrapper {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme] :is(.istoric-filters-grid, .rapoarte-periods-grid, .trafic-filters) .month-selector-wrapper > i { display: none; }
+html[data-theme] .month-selector-wrapper label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  padding-inline: 4px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-theme] .month-selector-wrapper :is(.dashboard-month-select, #searchInput),
+html[data-theme] .setari-wrap .field :is(input:not([type="file"]), select),
+html[data-theme] .ma-field input,
+html[data-theme] .livrari-filters-row :is(select, input[type="text"], input[type="search"]) {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding-block: 0;
+  border: 1px solid var(--border-secondary);
+  border-radius: 14px;
+  background-color: var(--g-field) !important;
+  box-shadow: inset 0 1px 3px #0002;
+  font-size: 14px;
+}
+html[data-theme] .trafic-toolbar { align-items: flex-end; }
+html[data-theme] .trafic-toolbar .trafic-filters {
+  display: grid;
+  grid-template-columns: minmax(100px, .85fr) minmax(140px, 1.15fr);
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+html[data-theme] .trafic-toolbar .month-selector-modern { width: 100%; min-width: 0; }
+html[data-theme] .main :is(.operatori-page, .livrari-page.livrari-page--modern) { padding: 0 0 36px; }
+html[data-theme] .livrari-page .livrari-perioada-field {
+  border-radius: 14px;
+  background: var(--g-field);
+}
+html[data-theme] .livrari-page .livrari-perioada-field input[type="text"] {
+  border: 0;
+  background-color: transparent !important;
+  box-shadow: none;
+}
+html[data-theme] .livrari-page .livrari-preset-btn { min-height: 36px; padding-inline: 12px; }
+html[data-theme] .livrari-page .livrari-overview-label { text-transform: none; font-size: 13px; letter-spacing: 0; }
+@media (min-width: 860px) {
+  html[data-theme] .livrari-perioada-wrap {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) auto;
+    gap: 6px 16px;
+    align-items: center;
+  }
+  .livrari-perioada-wrap label { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  html[data-theme] .trafic-toolbar .trafic-filters { max-width: none; }
+  html[data-theme] .trafic-actions-modern {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .trafic-actions-modern .trafic-action-btn--primary { grid-column: 1 / -1; }
+}
+html[data-theme] .rapoarte-filters-toolbar { margin: 0; }
+html[data-theme] .rapoarte-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+}
+html[data-theme] .rapoarte-filters-panel { grid-area: 1 / 1; }
+html[data-theme] .rapoarte-period-toggle {
+  flex-direction: row-reverse;
+  padding: 10px 0;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+}
+html[data-theme] .rapoarte-period-toggle input[type="checkbox"] {
+  appearance: none;
+  width: 44px;
+  height: 26px;
+  background: #687588;
+  border-radius: 20px;
+  padding: 3px;
+  border: 0;
+}
+.rapoarte-period-toggle input::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: white;
+  box-shadow: 0 1px 4px #0004;
+  border-radius: 50%;
+}
+html[data-theme] .rapoarte-period-toggle input:checked { background: var(--g-accent-fill); }
+.rapoarte-period-toggle input:checked::before { transform: translateX(18px); background: var(--g-on-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .rapoarte-period-toggle input::before { transition: transform .18s ease; }
+}
+
+@media (max-width: 1200px) {
+  html[data-theme] .istoric-filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .istoric-search-wrap { grid-column: 1 / -1; }
+}
+@media (max-width: 800px) {
+  html[data-theme] .rapoarte-filters { grid-template-columns: 1fr; gap: 10px; }
+  html[data-theme] .rapoarte-filters-panel { grid-area: auto; }
+  html[data-theme] .rapoarte-period-toggle { width: 100%; justify-content: space-between; padding: 2px 0; }
+  html[data-theme] .month-selector-wrapper :is(.dashboard-month-select, #searchInput) { font-size: 16px; }
+}
+@media (max-width: 440px) {
+  html[data-theme] .istoric-filters-grid { padding: 12px; gap: 10px; }
+  html[data-theme] .istoric-filters-grid select.dashboard-month-select { padding-inline: 8px 22px; background-position: right 6px center; }
+}
+
+/* Rezumatul echipei */
+html[data-theme] .operatori-page .operatori-overview-grid {
+  gap: 1px;
+  overflow: hidden;
+}
+html[data-theme] .operatori-page .operatori-overview-stat {
+  background: transparent !important;
+  border-radius: 0;
+  border: 0;
+  box-shadow: 0 0 0 1px var(--border-primary);
+  padding: clamp(14px, 1.5vw, 22px);
+}
+html[data-theme] .operatori-overview-stat strong { font-size: clamp(18px, 1.65vw, 26px); }
+html[data-theme] .operatori-page .operatori-overview-stat span { color: var(--text-secondary); font-size: 13px; }
+html[data-theme] .operatori-page .operatori-filter-panel { padding: 16px 20px; }
+
+/* Comenzi grupate */
+html[data-theme] :is(.livrari-section-switch, .ma-period, .setari-wrap .tabs) {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 4px;
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--g-field);
+  border: 1px solid var(--g-border);
+  border-radius: 18px;
+}
+html[data-theme] :is(.livrari-section-btn, .ma-period .ma-period__chip, .setari-wrap .tab) {
+  border: 0;
+  border-radius: 14px;
+  color: var(--text-secondary);
+  padding: 10px 16px;
+  font-size: 14px;
+  min-height: 42px;
+  font-weight: 600;
+  background: transparent;
+  justify-content: center;
+}
+html[data-theme] :is(.livrari-section-btn.is-active, .ma-period .ma-period__chip.is-active, .setari-wrap .tab.active) {
+  color: var(--text-primary);
+  background: linear-gradient(170deg, #ffffff32, #ffffff14);
+  box-shadow: inset 0 1px 1px #ffffff50, 0 2px 6px #0003;
+}
+html[data-theme] :is(.livrari-section-btn, .ma-period__chip, .setari-wrap .tab):hover { color: white; background-color: #ffffff12; }
+html[data-theme] .setari-wrap .tabs { margin: 16px auto 0; max-width: calc(100% - 24px); }
+html[data-theme] .setari-wrap .field label { margin-bottom: 7px; }
+html[data-theme] .setari-wrap .tab { width: auto; margin: 0; }
+html[data-theme] .setari-wrap .tab:not(.active):not(:hover) { background: transparent; }
+html[data-theme] .setari-wrap--operator .page-heading { max-width: 440px; margin-inline: auto; }
+html[data-theme] .setari-wrap .form .field:last-of-type { align-items: flex-end; }
+html[data-theme] .setari-wrap .btn { text-transform: none; letter-spacing: 0; font-size: 15px; }
+@media (max-width: 700px) {
+  html[data-theme] .setari-wrap { padding-inline: 0; }
+  html[data-theme] :is(.setari-wrap .tab, .livrari-section-btn) { flex: 1 1 auto; padding-inline: 10px; }
+  html[data-theme] .setari-wrap .field .btn { max-width: none; }
+}
+
+/* Formulare de administrare */
+.record-editor { max-width: 960px; margin-inline: auto; }
+.record-editor .page-heading a {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+}
+.record-editor .page-heading a:hover { color: var(--g-accent-text); }
+html[data-theme] :is(.record-editor .operator-card, .upload-sales, .users-directory .operator-card) {
+  display: block;
+  text-align: left;
+  padding: clamp(16px, 2vw, 30px);
+  min-width: 0;
+  background: var(--g-surface);
+}
+.record-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 22px;
+  margin-bottom: 24px;
+}
+.record-fields > div { min-width: 0; }
+.record-editor label {
+  display: block;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.record-fields :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--g-border);
+  padding: 0 14px;
+  font: inherit;
+}
+.record-editor textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--g-border);
+  font: inherit;
+  resize: vertical;
+}
+.record-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--g-border);
+}
+.record-actions .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .record-actions .btn { width: 100%; }
+}
+html[data-theme] .livrari-map-page { padding: 0; }
+html[data-theme] :is(.livrari-map-head, .livrari-map-side, .livrari-map-legend) {
+  padding: 16px;
+  background: var(--g-surface);
+  border: 1px solid var(--g-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--g-shadow);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+}
+html[data-theme] :is(.livrari-map-btn, .ta-tab, .operator-nav-links a, .operatori-back) { border-radius: 999px; }
+html[data-theme] :is(.ta-title, .livrari-map-title, .operatori-detail-title, .trafic-subpage h1) {
+  font-family: var(--font-display);
+  text-transform: none;
+  letter-spacing: -.025em;
+  color: var(--text-primary);
+}
+html[data-theme] :is(.operator-me-hero, .operatori-profile-hero, .livrari-map-canvas) {
+  border-radius: var(--card-radius);
+  border-color: var(--g-border);
+  box-shadow: var(--g-shadow);
+}
+
+/* Descărcări electrice doar pe ecranul de încărcare. */
+html[data-theme] {
+  --volta-bolt: url("../images/volta-lightning.svg?v=3");
+  --bolt-size: 100% 100%;
+  --bolt-position: center;
+  --bolt-layer: var(--volta-bolt) var(--bolt-position) / var(--bolt-size) no-repeat;
+}
+
+@media (orientation: portrait) {
+  html[data-theme] {
+    --bolt-size: max(100%, 108vh) 100%;
+    --bolt-position: 46% center;
+  }
+}
+
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  @media (prefers-reduced-motion: no-preference) {
+    .volta-loader[open]::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-mask: var(--bolt-layer);
+      mask: var(--bolt-layer);
+      background:
+        linear-gradient(122deg, transparent 42%, #ffdc0080 47%, #fffccd 50%, #ffef0052 52%, transparent 60%),
+        linear-gradient(26deg, transparent 43%, #fff38aa8 50%, transparent 56%);
+      background-size: 320% 100%, 100% 340%;
+      animation: volta-current 2.4s linear infinite;
+    }
+  }
+}
+
+@keyframes volta-current {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: 0 0, 0 100%; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .volta-loader[open]::before { content: none; }
+  html[data-theme] { --bolt-layer: none; }
+}
+
+/* Încărcare Volta */
+.volta-loader {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 36px 48px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f8f9fc;
+  text-align: center;
+  font-family: var(--font-display);
+}
+.volta-loader::backdrop {
+  background:
+    radial-gradient(ellipse 33% 38% at center, #090b12fc 12%, #090b12a6 67%, #090b1238),
+    var(--bolt-layer), #090b12;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.volta-loader[open]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 175px 190px at center, #090b12ec 25%, transparent);
+}
+.volta-loader__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  aspect-ratio: 1;
+  margin: 10px auto 32px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff20, #ffffff04 55%, #ffee000e);
+  box-shadow: inset 0 1px 1px #ffffff50, inset 0 0 0 1px #ffffff16, 0 12px 42px #0005;
+}
+.volta-loader__mark img { filter: drop-shadow(0 4px 12px #ffee003d); }
+.volta-loader__mark::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: inherit;
+  background: conic-gradient(from 30deg, #ffee0012 30%, #ffee00 98%, #fffbc4 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent 95%, black 97%);
+  mask: radial-gradient(closest-side, transparent 95%, black 97%);
+}
+.volta-loader strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -.04em;
+}
+.volta-loader span {
+  display: block;
+  margin-top: 7px;
+  font-size: 14px;
+  color: #c4c6ce;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .volta-loader[open] .volta-loader__mark { animation: volta-arrive .28s ease-out; }
+  .volta-loader[open] .volta-loader__mark::before { animation: volta-charge 1.35s linear infinite; }
+  .volta-loader, .volta-loader::backdrop { transition: opacity .2s ease; }
+  .volta-loader.is-leaving, .volta-loader.is-leaving::backdrop { opacity: 0; }
+}
+@keyframes volta-arrive { from { opacity: 0; transform: scale(.9); } }
+@keyframes volta-charge { to { transform: rotate(1turn); } }
+
+/* Reflexul urmează cursorul și se stinge înainte de marginea opusă. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) {
+  html[data-theme] .volta-lit { position: relative; }
+  html[data-theme] .volta-lit::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    border-radius: inherit;
+    border: 1px solid rgba(var(--g-accent-rgb), .85);
+    box-shadow: inset 0 0 16px rgba(var(--g-accent-rgb), .13);
+    background: radial-gradient(ellipse 180px 130px at var(--shine-x) var(--shine-y),
+      rgb(255 255 255 / 10%), rgba(var(--g-accent-rgb), .045) 48%, transparent);
+    --shine-mask: radial-gradient(190px at var(--shine-x) var(--shine-y), #000 15%, transparent);
+    -webkit-mask: var(--shine-mask);
+    mask: var(--shine-mask);
+    animation: volta-reflect .18s ease-out;
+  }
+}
+@keyframes volta-reflect { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme] :is(.btn, .ma-btn, .trafic-action-btn, .livrari-section-btn, .tab):active {
+    scale: .98;
+  }
+  html[data-theme] .nav a .line-icon { transition: transform .2s ease; }
+  html[data-theme] .nav a:hover .line-icon { transform: scale(1.12); }
+  html[data-theme] .nav a.active {
+    view-transition-name: volta-selection;
+    animation: volta-edge 5.8s ease-in-out infinite;
+  }
+  ::view-transition-group(volta-selection) {
+    animation-duration: .33s;
+    animation-timing-function: cubic-bezier(.2,.8,.25,1);
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+  .dash-spark path[stroke] {
+    stroke-dasharray: 1;
+    animation: volta-trace .6s ease-out;
+  }
+}
+@keyframes volta-trace { from { stroke-dashoffset: 1; } }
+@keyframes volta-edge {
+  0%, 58%, 90%, 100% { box-shadow: inset 0 1px 1px #ffffff94, 0 4px 16px rgba(var(--g-accent-rgb), .17); }
+  72% { box-shadow: inset 0 1px 2px #fff, 0 4px 24px rgba(var(--g-accent-rgb), .34); }
 }

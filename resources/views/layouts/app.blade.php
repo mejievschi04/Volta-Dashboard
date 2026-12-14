@@ -5,7 +5,7 @@
 <html lang="ro" data-theme="{{ $uiTheme }}">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>@yield('title', 'Dashboard – VOLTA')</title>
   <link rel="icon" type="image/png" href="{{ asset('images/volta-logo.png') }}">
@@ -32,11 +32,19 @@
   <link rel="stylesheet" href="{{ asset('css/volta-date-inputs.css') }}">
   @stack('styles')
   @include('partials.theme-assets')
+  <link rel="stylesheet" href="{{ asset('css/shell-v2.css') }}?v={{ @filemtime(public_path('css/shell-v2.css')) ?: 0 }}">
+  <style>
+    @view-transition { navigation: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  @include('partials.volta-loader')
   <div class="app">
     <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Meniu principal">
       @php
         $isMobileModule = request()->routeIs('mobile.analytics*', 'mobile.crashes*', 'mobile.feedback*', 'mobile.problems');
         $canAccessMobileModule = auth()->check()
@@ -45,75 +53,77 @@
           && !auth()->user()->isOperator();
         $mobileQuery = request()->only(['start', 'end']);
       @endphp
-      <button type="button" class="logo" id="sidebarLogoToggle" aria-label="Restrange meniul lateral">
+      <button type="button" class="logo" id="sidebarLogoToggle" aria-label="Restrânge meniul lateral">
         <img src="{{ asset('images/volta-logo.png') }}" alt="VOLTA Logo" class="logo-mark">
         <h1>VOLTA STATS</h1>
+        <svg class="drawer-close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
       <nav class="nav">
         @if(auth()->check() && auth()->user()->isOperator())
-        <a href="{{ route('datele-mele') }}" class="{{ request()->routeIs('datele-mele') ? 'active' : '' }}">
-          <i class="fas fa-chart-bar"></i><span class="txt">Datele mele</span>
+        <a aria-label="Datele mele" href="{{ route('datele-mele') }}" class="{{ request()->routeIs('datele-mele') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'chart-bar'])<span class="txt">Datele mele</span>
         </a>
-        <a href="{{ route('livrari') }}" class="{{ request()->routeIs('livrari*') ? 'active' : '' }}">
-          <i class="fas fa-truck"></i><span class="txt">Livrări</span>
+        <a aria-label="Livrări" href="{{ route('livrari') }}" class="{{ request()->routeIs('livrari*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'truck'])<span class="txt">Livrări</span>
         </a>
-        <a href="{{ route('setari') }}" class="{{ request()->routeIs('setari*') ? 'active' : '' }}">
-          <i class="fas fa-cog"></i><span class="txt">Setări</span>
+        <a aria-label="Setări" href="{{ route('setari') }}" class="{{ request()->routeIs('setari*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'cog'])<span class="txt">Setări</span>
         </a>
         @elseif($isMobileModule && $canAccessMobileModule)
-        <a href="{{ route('mobile.analytics', $mobileQuery) }}" class="{{ request()->routeIs('mobile.analytics') ? 'active' : '' }}">
-          <i class="fas fa-store"></i><span class="txt">Magazin</span>
+        <a aria-label="Magazin" href="{{ route('mobile.analytics', $mobileQuery) }}" class="{{ request()->routeIs('mobile.analytics') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'store'])<span class="txt">Magazin</span>
         </a>
-        <a href="{{ route('mobile.analytics.events', $mobileQuery) }}" class="{{ request()->routeIs('mobile.analytics.events') || request()->routeIs('mobile.analytics.pages', 'mobile.analytics.event-types', 'mobile.analytics.banners', 'mobile.analytics.recent-events') ? 'active' : '' }}">
-          <i class="fas fa-mobile-screen-button"></i><span class="txt">Folosirea aplicației</span>
+        <a data-short="Activitate" aria-label="Folosirea aplicației" href="{{ route('mobile.analytics.events', $mobileQuery) }}" class="{{ request()->routeIs('mobile.analytics.events') || request()->routeIs('mobile.analytics.pages', 'mobile.analytics.event-types', 'mobile.analytics.banners', 'mobile.analytics.recent-events') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'mobile-screen-button'])<span class="txt">Folosirea aplicației</span>
         </a>
-        <a href="{{ route('mobile.analytics.funnels', $mobileQuery) }}" class="{{ request()->routeIs('mobile.analytics.funnels') || request()->routeIs('mobile.analytics.abandon') ? 'active' : '' }}">
-          <i class="fas fa-filter-circle-dollar"></i><span class="txt">Drum spre comandă</span>
+        <a data-short="Comenzi" aria-label="Drum spre comandă" href="{{ route('mobile.analytics.funnels', $mobileQuery) }}" class="{{ request()->routeIs('mobile.analytics.funnels') || request()->routeIs('mobile.analytics.abandon') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'filter-circle-dollar'])<span class="txt">Drum spre comandă</span>
         </a>
-        <a href="{{ route('mobile.problems', $mobileQuery) }}" class="{{ request()->routeIs('mobile.problems', 'mobile.crashes*', 'mobile.feedback*') ? 'active' : '' }}">
-          <i class="fas fa-bug"></i><span class="txt">Probleme</span>
+        <a aria-label="Probleme" href="{{ route('mobile.problems', $mobileQuery) }}" class="{{ request()->routeIs('mobile.problems', 'mobile.crashes*', 'mobile.feedback*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'bug'])<span class="txt">Probleme</span>
         </a>
         @else
-        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-          <i class="fas fa-home"></i><span class="txt">Acasă</span>
+        <a aria-label="Acasă" href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'home'])<span class="txt">Acasă</span>
         </a>
-        <a href="{{ route('rapoarte') }}" class="{{ request()->routeIs('rapoarte', 'rapoarte.comparare') ? 'active' : '' }}">
-          <i class="fas fa-chart-line"></i><span class="txt">Rapoarte</span>
+        <a aria-label="Rapoarte" href="{{ route('rapoarte') }}" class="{{ request()->routeIs('rapoarte', 'rapoarte.comparare') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'chart-line'])<span class="txt">Rapoarte</span>
         </a>
-        <a href="{{ route('istoric') }}" class="{{ request()->routeIs('istoric') ? 'active' : '' }}">
-          <i class="fas fa-history"></i><span class="txt">Istoric</span>
+        <a aria-label="Istoric" href="{{ route('istoric') }}" class="{{ request()->routeIs('istoric') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'history'])<span class="txt">Istoric</span>
         </a>
-        <a href="{{ route('operatori') }}" class="{{ request()->routeIs('operatori*') ? 'active' : '' }}">
-          <i class="fas fa-users"></i><span class="txt">Operatori</span>
+        <a aria-label="Operatori" href="{{ route('operatori') }}" class="{{ request()->routeIs('operatori*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'users'])<span class="txt">Operatori</span>
         </a>
-        <a href="{{ route('livrari') }}" class="{{ request()->routeIs('livrari*') ? 'active' : '' }}">
-          <i class="fas fa-truck"></i><span class="txt">Livrări</span>
+        <a aria-label="Livrări" href="{{ route('livrari') }}" class="{{ request()->routeIs('livrari*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'truck'])<span class="txt">Livrări</span>
         </a>
-        <a href="{{ route('trafic') }}" class="{{ request()->routeIs('trafic*') ? 'active' : '' }}">
-          <i class="fas fa-network-wired"></i><span class="txt">Trafic</span>
+        <a aria-label="Trafic" href="{{ route('trafic') }}" class="{{ request()->routeIs('trafic*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'network-wired'])<span class="txt">Trafic</span>
         </a>
-        <a href="{{ route('setari') }}" class="{{ request()->routeIs('setari*') ? 'active' : '' }}">
-          <i class="fas fa-cog"></i><span class="txt">Setări</span>
+        <a aria-label="Setări" href="{{ route('setari') }}" class="{{ request()->routeIs('setari*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'cog'])<span class="txt">Setări</span>
         </a>
-        @if(auth()->check() && (auth()->user()->isAdmin() || auth()->user()->isDev()))
-        <a href="{{ route('aplicatia-volta') }}" class="{{ request()->routeIs('aplicatia-volta') ? 'active' : '' }}">
-          <i class="fas fa-mobile-screen-button"></i><span class="txt">Aplicația Volta</span>
-        </a>
-        <a href="{{ route('voltachat') }}" class="{{ request()->routeIs('voltachat') ? 'active' : '' }}">
-          <i class="fas fa-comments"></i><span class="txt">VoltaChat</span>
-        </a>
-        @endif
         @if(auth()->check() && auth()->user()->isAdmin())
-        <a href="{{ route('rapoarte.raport-lunar') }}" class="{{ request()->routeIs('rapoarte.raport-lunar') ? 'active' : '' }}">
-          <i class="fas fa-file-contract"></i><span class="txt">Raport lunar</span>
+        <a aria-label="Raport lunar" href="{{ route('rapoarte.raport-lunar') }}" class="{{ request()->routeIs('rapoarte.raport-lunar') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'file-contract'])<span class="txt">Raport lunar</span>
         </a>
         @endif
         @if(auth()->check() && auth()->user()->isDev())
-        <a href="{{ route('dev-mode.panel') }}" class="{{ request()->routeIs('dev-mode.*') ? 'active' : '' }}">
-          <i class="fas fa-code"></i><span class="txt">Dev</span>
+        <a aria-label="Dev" href="{{ route('dev-mode.panel') }}" class="{{ request()->routeIs('dev-mode.*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'code'])<span class="txt">Dev</span>
         </a>
-        <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users*') ? 'active' : '' }}">
-          <i class="fas fa-user-shield"></i><span class="txt">Utilizatori</span>
+        <a aria-label="Utilizatori" href="{{ route('users.index') }}" class="{{ request()->routeIs('users*') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'user-shield'])<span class="txt">Utilizatori</span>
+        </a>
+        @endif
+        @if(auth()->check() && (auth()->user()->isAdmin() || auth()->user()->isDev()))
+        <h3 class="nav-section">Aplicații</h3>
+        <a aria-label="Aplicația Volta" href="{{ route('aplicatia-volta') }}" class="{{ request()->routeIs('aplicatia-volta') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'mobile-screen-button'])<span class="txt">Aplicația Volta</span>
+        </a>
+        <a aria-label="VoltaChat" href="{{ route('voltachat') }}" class="{{ request()->routeIs('voltachat') ? 'active' : '' }}">
+          @include('partials.line-icon', ['icon' => 'comments'])<span class="txt">VoltaChat</span>
         </a>
         @endif
         @endif
@@ -129,12 +139,30 @@
           <span>{{ $isMobileModule ? 'Înapoi la Dashboard' : 'Volta App' }}</span>
         </a>
         @endif
-        <form action="{{ route('logout') }}" method="post">
-          @csrf
-          <button type="submit" class="logout-btn">
-            <i class="fas fa-sign-out-alt"></i> Ieși din cont
+        @php
+          $sidebarUser = auth()->user();
+          $sidebarName = $sidebarUser ? ($sidebarUser->username ?? 'User') : 'User';
+          $sidebarRole = $sidebarUser ? ucfirst((string) ($sidebarUser->role ?? 'User')) : 'User';
+        @endphp
+        <div class="sidebar-user" id="sidebarUser">
+          <button type="button" class="sidebar-user__toggle" id="sidebarUserToggle" aria-expanded="false" aria-controls="sidebarUserMenu" title="{{ $sidebarName }}">
+            <span class="sidebar-user__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($sidebarName, 0, 1)) }}</span>
+            <span class="sidebar-user__meta">
+              <span class="sidebar-user__name">{{ $sidebarName }}</span>
+              <span class="sidebar-user__role">{{ $sidebarRole }}</span>
+            </span>
+            <i class="fas fa-chevron-down sidebar-user__chevron" aria-hidden="true"></i>
           </button>
-        </form>
+          <div class="sidebar-user__menu" id="sidebarUserMenu" hidden>
+            <a href="{{ route('setari') }}" class="sidebar-user__item"><i class="fas fa-cog" aria-hidden="true"></i> Setări</a>
+            <form action="{{ route('logout') }}" method="post">
+              @csrf
+              <button type="submit" class="sidebar-user__item sidebar-user__item--danger">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Ieși din cont
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </aside>
 
@@ -146,27 +174,23 @@
       <!-- Top bar fixă pentru mobile -->
       <div class="top-bar" id="topBar">
         <div class="top-bar-content">
-          <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+          <button class="hamburger" id="hamburgerBtn" aria-controls="sidebar" aria-expanded="false" aria-label="Deschide meniul">
             <span class="bar"></span>
           </button>
           <div class="top-bar-brand">
             <img src="{{ asset('images/volta-logo.png') }}" alt="VOLTA Logo" class="top-bar-logo">
             <h2 class="top-bar-title">VOLTA STATS</h2>
           </div>
+          <a class="mobile-account" href="{{ route('setari') }}" aria-label="Setări pentru {{ $sidebarName }}">
+            {{ mb_strtoupper(mb_substr($sidebarName, 0, 1)) }}
+          </a>
         </div>
       </div>
 
-      <!-- TOPBAR - doar pe prima pagină -->
-      @if(request()->routeIs('dashboard') || request()->routeIs('datele-mele') || request()->routeIs('mobile.analytics*', 'mobile.crashes*', 'mobile.feedback*', 'mobile.problems'))
+      <!-- TOPBAR - Datele mele și Volta App (Acasă își desenează propriul antet). Utilizatorul stă în sidebar. -->
+      @if(request()->routeIs('datele-mele') || request()->routeIs('mobile.analytics*', 'mobile.crashes*', 'mobile.feedback*', 'mobile.problems'))
       <div class="header">
-        <h1>@yield('header-title', request()->routeIs('datele-mele') ? 'Datele mele' : (request()->routeIs('mobile.analytics*', 'mobile.crashes*', 'mobile.feedback*', 'mobile.problems') ? 'Volta App' : 'Dashboard'))</h1>
-        <div class="user-menu">
-          <div class="user-info">
-            <div class="name">{{ Auth::check() ? Auth::user()->username : 'User' }}</div>
-            <div class="role">{{ Auth::check() ? (Auth::user()->role ?? 'User') : 'User' }}</div>
-          </div>
-          <div class="user-avatar">{{ Auth::check() ? strtoupper(substr(Auth::user()->username, 0, 1)) : 'U' }}</div>
-        </div>
+        <h1>@yield('header-title', request()->routeIs('datele-mele') ? 'Datele mele' : 'Volta App')</h1>
       </div>
       @endif
 
@@ -175,6 +199,12 @@
         @yield('content')
       </div>
     </section>
+    <nav class="mobile-dock" aria-label="Acces rapid">
+      <button type="button" aria-controls="sidebar" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+        Meniu
+      </button>
+    </nav>
   </div>
 
   @if(request()->routeIs('operatori', 'livrari', 'istoric', 'rapoarte.comparare', 'rapoarte.raport-lunar'))
@@ -212,93 +242,96 @@
       const logoToggle = document.getElementById('sidebarLogoToggle');
       const collapseStorageKey = 'volta.sidebar.collapsed';
       
-      console.log('Hamburger button:', hamburgerBtn);
-      console.log('Sidebar:', sidebar);
-      console.log('Overlay:', overlay);
-      
-      if (hamburgerBtn && sidebar && overlay) {
-        const applyDesktopCollapsed = (collapsed) => {
-          if (window.innerWidth <= 1100) return;
-          document.body.classList.toggle('sidebar-collapsed', collapsed);
-          document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+      const compact = matchMedia('(max-width: 1100px)');
+      const main = document.querySelector('.app > .main');
+      const dock = document.querySelector('.mobile-dock');
+      const menuButton = dock.querySelector('button');
+      let opener;
+
+      // Refolosim destinațiile permise rolului curent, inclusiv filtrele din URL.
+      const links = Array.from(sidebar.querySelectorAll('.nav a'));
+      for (const link of links.slice(0, 4)) {
+        const shortcut = link.cloneNode(true);
+        if (link.dataset.short) shortcut.querySelector('.txt').textContent = link.dataset.short;
+        if (link.classList.contains('active')) shortcut.setAttribute('aria-current', 'page');
+        dock.insertBefore(shortcut, menuButton);
+      }
+      menuButton.classList.toggle('active', !dock.querySelector('a.active'));
+      document.documentElement.classList.add('has-mobile-dock');
+
+      function setDrawer(open, trigger) {
+        const wasOpen = sidebar.classList.contains('open');
+        sidebar.classList.toggle('open', open);
+        overlay.classList.toggle('active', open);
+        document.documentElement.classList.toggle('drawer-open', open);
+        sidebar.inert = compact.matches && !open;
+        main.inert = dock.inert = open;
+        for (const button of [hamburgerBtn, menuButton]) {
+          button.setAttribute('aria-expanded', String(open));
+        }
+        if (open) {
+          opener = trigger;
+          logoToggle.focus({preventScroll: true});
+        } else if (wasOpen && opener?.getClientRects().length) {
+          opener.focus({preventScroll: true});
+        }
+      }
+
+      function syncNavigation() {
+        setDrawer(false);
+        let collapsed = false;
+        try { collapsed = !compact.matches && localStorage.getItem(collapseStorageKey) === '1'; } catch {}
+        for (const el of [document.body, document.documentElement]) {
+          el.classList.toggle('sidebar-collapsed', collapsed);
+        }
+        logoToggle.setAttribute('aria-label', compact.matches ? 'Închide meniul' :
+          collapsed ? 'Extinde meniul lateral' : 'Restrânge meniul lateral');
+      }
+
+      syncNavigation();
+      compact.addEventListener('change', syncNavigation);
+      logoToggle.addEventListener('click', () => {
+        if (compact.matches) return setDrawer(false);
+        const collapsed = !document.body.classList.contains('sidebar-collapsed');
+        for (const el of [document.body, document.documentElement]) {
+          el.classList.toggle('sidebar-collapsed', collapsed);
+        }
+        logoToggle.setAttribute('aria-label', collapsed ? 'Extinde meniul lateral' : 'Restrânge meniul lateral');
+        try { localStorage.setItem(collapseStorageKey, collapsed ? '1' : '0'); } catch {}
+      });
+      for (const button of [hamburgerBtn, menuButton]) {
+        button.addEventListener('click', () => setDrawer(true, button));
+      }
+      overlay.addEventListener('click', () => setDrawer(false));
+      sidebar.addEventListener('click', event => {
+        if (compact.matches && event.target.closest('a')) setDrawer(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && sidebar.classList.contains('open') && userMenu.hidden) {
+          setDrawer(false);
+        }
+      });
+
+      const userToggle = document.getElementById('sidebarUserToggle');
+      const userMenu = document.getElementById('sidebarUserMenu');
+      if (userToggle && userMenu) {
+        const setUserMenu = (open) => {
+          userMenu.hidden = !open;
+          userToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          userToggle.parentElement.classList.toggle('is-open', open);
         };
-
-        const storedCollapsed = localStorage.getItem(collapseStorageKey) === '1';
-        applyDesktopCollapsed(storedCollapsed);
-
-        if (logoToggle) {
-          logoToggle.addEventListener('click', function() {
-            if (window.innerWidth <= 1100) {
-              return;
-            }
-            const nextCollapsed = !document.body.classList.contains('sidebar-collapsed');
-            document.body.classList.toggle('sidebar-collapsed', nextCollapsed);
-            document.documentElement.classList.toggle('sidebar-collapsed', nextCollapsed);
-            localStorage.setItem(collapseStorageKey, nextCollapsed ? '1' : '0');
-          });
-        }
-
-        // Asigură că hamburger-ul este vizibil pe mobile
-        if (window.innerWidth <= 1100) {
-          hamburgerBtn.style.display = 'flex';
-          hamburgerBtn.style.visibility = 'visible';
-          hamburgerBtn.style.opacity = '1';
-          document.body.classList.remove('sidebar-collapsed');
-          document.documentElement.classList.remove('sidebar-collapsed');
-        }
-        
-        hamburgerBtn.addEventListener('click', function(e) {
-          e.preventDefault();
+        userToggle.addEventListener('click', function(e) {
           e.stopPropagation();
-          console.log('Hamburger clicked');
-          sidebar.classList.toggle('open');
-          overlay.classList.toggle('active');
-          hamburgerBtn.classList.toggle('active');
-          document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+          setUserMenu(userMenu.hidden);
         });
-        
-        overlay.addEventListener('click', function() {
-          sidebar.classList.remove('open');
-          overlay.classList.remove('active');
-          hamburgerBtn.classList.remove('active');
-          document.body.style.overflow = '';
+        document.addEventListener('click', function(e) {
+          if (!userMenu.hidden && !userToggle.parentElement.contains(e.target)) setUserMenu(false);
         });
-        
-        // Închide sidebar când se face click pe un link
-        const navLinks = sidebar.querySelectorAll('a');
-        navLinks.forEach(link => {
-          link.addEventListener('click', function() {
-            if (window.innerWidth <= 1100) {
-              sidebar.classList.remove('open');
-              overlay.classList.remove('active');
-              hamburgerBtn.classList.remove('active');
-              document.body.style.overflow = '';
-            }
-          });
-        });
-        
-        // Gestionează resize-ul ferestrei
-        window.addEventListener('resize', function() {
-          if (window.innerWidth <= 1100) {
-            hamburgerBtn.style.display = 'flex';
-            hamburgerBtn.style.visibility = 'visible';
-            hamburgerBtn.style.opacity = '1';
-            document.body.classList.remove('sidebar-collapsed');
-            document.documentElement.classList.remove('sidebar-collapsed');
-          } else {
-            hamburgerBtn.style.display = 'none';
-            sidebar.classList.remove('open');
-            overlay.classList.remove('active');
-            hamburgerBtn.classList.remove('active');
-            document.body.style.overflow = '';
-            applyDesktopCollapsed(localStorage.getItem(collapseStorageKey) === '1');
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && !userMenu.hidden) {
+            setUserMenu(false);
+            userToggle.focus();
           }
-        });
-      } else {
-        console.error('Elemente lipsă:', {
-          hamburgerBtn: !!hamburgerBtn,
-          sidebar: !!sidebar,
-          overlay: !!overlay
         });
       }
 

@@ -3814,32 +3814,6 @@ select option {
   outline-offset: 2px;
 }
 
-/* Suprafețe neutre Volta pentru Trafic, Setări și Rapoarte — fără tonuri albastre. */
-:is(.trafic-page-shell, .trafic-subpage, .rapoarte-page, .istoric-page, .setari-wrap) :is(.card, .panel, .trafic-card, .trafic-source-card, .trafic-raport-card, .trafic-toolbar, .rapoarte-filters, .rapoarte-filters-panel, .comparare-table-section, .setari-1c-block) {
-  background: var(--bg-elevated) !important;
-  border-color: var(--border-primary) !important;
-  box-shadow: none !important;
-}
-
-:is(.trafic-page-shell, .trafic-subpage, .rapoarte-page, .istoric-page, .setari-wrap) :is(input, select, textarea) {
-  background: var(--bg-primary) !important;
-  border-color: var(--border-primary) !important;
-  color: var(--text-primary) !important;
-}
-
-:is(.trafic-page-shell, .trafic-subpage, .rapoarte-page, .istoric-page, .setari-wrap) :is(.trafic-action-btn, .trafic-raport-generate, .setari-photo-btn) {
-  background: var(--brand-10) !important;
-  border-color: var(--brand-30) !important;
-  box-shadow: none !important;
-  color: var(--brand) !important;
-}
-
-:is(.trafic-page-shell, .trafic-subpage, .rapoarte-page, .istoric-page, .setari-wrap) :is(.trafic-action-btn, .trafic-raport-generate, .setari-photo-btn):hover {
-  background: var(--brand-20) !important;
-  border-color: var(--brand) !important;
-  color: var(--brand) !important;
-}
-
 /* Dialog „Evoluție comenzi” (Istoric) */
 .evolutie-dialog {
   width: min(520px, calc(100vw - 32px));

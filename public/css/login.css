@@ -87,16 +87,6 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
-.dark-veil-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.9;
-}
-
 /* Credit discret, jos pe ecran */
 .login-powered-by {
   position: fixed;
@@ -930,13 +920,7 @@ body {
   justify-content: center;
   padding: 24px;
   box-sizing: border-box;
-  /* Aliniat cu html[data-theme="dark"]::before din style.css */
-  background: linear-gradient(
-    135deg,
-    rgb(10, 16, 31) 0%,
-    rgb(8, 15, 32) 50%,
-    rgb(10, 16, 31) 100%
-  );
+  background: radial-gradient(ellipse at center, #080b13ed, transparent 65%);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.55s ease, visibility 0.55s ease;
@@ -1008,12 +992,6 @@ body {
   }
 }
 
-body.login-welcome-active .dark-veil-canvas {
-  opacity: 0 !important;
-  visibility: hidden;
-  transition: opacity 0.45s ease, visibility 0s linear 0.5s;
-}
-
 body.login-welcome-active .login-container {
   opacity: 0;
   visibility: hidden;
@@ -1037,3 +1015,148 @@ body.login-welcome-active .login-container {
     transform: none;
   }
 }
+
+/* Introducerea și formularul folosesc aceeași cronologie, inclusiv fără JS. */
+.login-intro { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* O singură cronologie: trasare, comprimare, deschiderea cardului. */
+  body { --login-duration: 6s; }
+
+  .login-intro {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 5;
+    color: var(--g-accent-solid, #ffea00);
+    pointer-events: none;
+  }
+
+  .login-intro__plot {
+    position: absolute;
+    width: 100%;
+    height: 82%;
+    bottom: 0;
+    filter: drop-shadow(0 0 5px rgba(var(--g-accent-rgb), .45));
+    animation: loginDraw var(--login-duration) linear both;
+  }
+
+  /* Axa de comprimare coincide cu mijlocul ecranului. */
+  .login-intro__plot path {
+    transform-box: view-box;
+    transform-origin: 50% 39.024%;
+    animation: loginFold var(--login-duration) both;
+  }
+
+  .login-intro__brand {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    margin-bottom: 12vh;
+    font: 700 clamp(24px, 4vw, 34px)/1.1 "Space Grotesk", system-ui, sans-serif;
+    letter-spacing: -.04em;
+    animation: loginBrand var(--login-duration) both;
+  }
+
+  .login-intro__brand img { width: clamp(62px, 9vw, 88px); }
+  .login-intro__brand strong { color: white; }
+
+  .login-intro::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, currentColor 33%, #fffde1 50%, currentColor 67%, transparent);
+    filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 16px currentColor);
+    animation: loginBeam var(--login-duration) both;
+  }
+
+  .login-intro ~ .login-container {
+    animation: loginReveal var(--login-duration) both;
+  }
+
+  .login-intro ~ .login-container .login-box {
+    animation: loginOpen var(--login-duration) both;
+  }
+
+  .login-intro ~ .login-container .login-box > :is(.login-logo, form) {
+    animation: loginContent var(--login-duration) both;
+  }
+
+  .login-intro ~ .login-container .login-box::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 2;
+    pointer-events: none;
+    border-block: 2px solid #fffbd4;
+    background: linear-gradient(112deg, transparent 39%, #fffbd430 47%, #ffffff09 51%, transparent 60%) 100% 0 / 300% 100%;
+    box-shadow: inset 0 15px 32px -13px currentColor, inset 0 -15px 32px -13px currentColor;
+    color: var(--g-accent-solid, #ffea00);
+    animation: loginEdges var(--login-duration) both;
+  }
+
+  .login-intro ~ .login-powered-by {
+    animation: loginCredit var(--login-duration) both;
+  }
+
+  @media (max-width: 600px), (max-height: 520px) {
+    .login-intro__plot { height: 60%; }
+    .login-intro__plot path { transform-origin: 50% 16.667%; }
+    .login-intro__brand { margin-bottom: 28vh; gap: 12px; }
+    .login-intro__brand img { width: min(64px, 14vh); }
+  }
+}
+
+@keyframes loginDraw {
+  0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(.35,0,.4,1); }
+  52%, 65% { clip-path: inset(0); opacity: 1; }
+  69%, 100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes loginFold {
+  0%, 54% { transform: scaleY(1); animation-timing-function: cubic-bezier(.64,0,.28,1); }
+  68%, 100% { transform: scaleY(.001); }
+}
+
+@keyframes loginBrand {
+  0% { opacity: 0; transform: perspective(800px) translateZ(-180px) rotateX(28deg); }
+  15% { opacity: 1; transform: perspective(800px) translateZ(0) rotateX(0); }
+  54% { opacity: 1; transform: perspective(800px) translateZ(48px) rotateX(0); animation-timing-function: ease-in; }
+  65%, 100% { opacity: 0; transform: perspective(800px) translateZ(-370px) rotateX(-75deg); }
+}
+
+@keyframes loginBeam {
+  0%, 64% { transform: scaleX(1); opacity: 0; }
+  68% { transform: scaleX(1); opacity: 1; }
+  73%, 100% { transform: scaleX(.12); opacity: 0; }
+}
+
+@keyframes loginReveal {
+  0%, 68% { transform: perspective(1100px) translateZ(-480px) rotateX(54deg) rotateZ(0); }
+  77% { transform: perspective(1100px) translateZ(-220px) rotateX(24deg) rotateZ(-5deg); }
+  91% { transform: perspective(1100px) translateZ(18px) rotateX(-2deg) rotateZ(.4deg); }
+  100% { transform: perspective(1100px) translateZ(0) rotateX(0) rotateZ(0); }
+}
+
+@keyframes loginOpen {
+  0%, 68% { clip-path: inset(50% 0 round 18px); }
+  85% { clip-path: inset(0 round 18px); }
+  100% { clip-path: inset(-120px); }
+}
+
+@keyframes loginEdges {
+  0%, 68% { inset-block: 50%; opacity: 1; background-position: 100% 0; }
+  85% { inset-block: 0; opacity: .7; background-position: 0 0; }
+  91%, 100% { inset-block: 0; opacity: 0; background-position: 0 0; }
+}
+
+@keyframes loginContent {
+  0%, 77% { opacity: 0; transform: perspective(800px) translateZ(-140px); }
+  91%, 100% { opacity: 1; transform: perspective(800px) translateZ(0); }
+}
+
+@keyframes loginCredit { 0%, 91% { opacity: 0; } 100% { opacity: 1; } }

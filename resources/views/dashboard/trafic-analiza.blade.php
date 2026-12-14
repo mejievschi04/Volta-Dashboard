@@ -260,13 +260,13 @@
 <div class="ta-page">
   <a href="{{ route('trafic') }}" class="trafic-back-link">
     <i class="fas fa-arrow-left" aria-hidden="true"></i>
-    <span>Inapoi la Trafic</span>
+    <span>Înapoi la Trafic</span>
   </a>
 
   <div class="ta-layout">
     <aside class="trafic-card ta-sidebar">
       <div class="ta-sidebar-head">
-        <h2 class="ta-title">Meniu analiza</h2>
+        <h1 class="ta-title">Analiză trafic</h1>
       </div>
 
       <p class="ta-group-title">Perioada</p>
@@ -298,12 +298,12 @@
         </div>
       </div>
 
-      <p class="ta-group-title">Sectiuni</p>
+      <p class="ta-group-title">Secțiuni</p>
       <div class="ta-tabs">
         <button type="button" class="ta-tab" data-section="users"><i class="fas fa-users" aria-hidden="true"></i>Utilizatori</button>
         <button type="button" class="ta-tab" data-section="devices"><i class="fas fa-mobile-alt" aria-hidden="true"></i>Dispozitive</button>
         <button type="button" class="ta-tab" data-section="geo"><i class="fas fa-globe" aria-hidden="true"></i>Geografie</button>
-        <button type="button" class="ta-tab" data-section="content"><i class="fas fa-file-alt" aria-hidden="true"></i>Continut</button>
+        <button type="button" class="ta-tab" data-section="content"><i class="fas fa-file-alt" aria-hidden="true"></i>Conținut</button>
         <button type="button" class="ta-tab" data-section="ecommerce"><i class="fas fa-shopping-cart" aria-hidden="true"></i>E-commerce</button>
         <button type="button" class="ta-tab" data-section="campaigns"><i class="fas fa-bullhorn" aria-hidden="true"></i>Campanii</button>
       </div>
@@ -338,7 +338,7 @@
 
       <article id="ta-content" class="trafic-card ta-panel is-hidden" data-section="content">
         <header class="ta-panel-head">
-          <h3 class="ta-panel-title"><i class="fas fa-file-alt" aria-hidden="true"></i>Continut</h3>
+          <h3 class="ta-panel-title"><i class="fas fa-file-alt" aria-hidden="true"></i>Conținut</h3>
         </header>
         <div class="ta-body" id="ta-content-body"></div>
       </article>

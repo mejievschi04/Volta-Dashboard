@@ -12,12 +12,10 @@
     $totalComenzi = array_sum(array_column($operatori1c ?? [], 'nr_comenzi'));
     $topOperator = $operatori1c[0] ?? null;
   @endphp
-  <section class="operatori-directory-hero">
-    <div>
-      <h1>Operatori</h1>
-      <p>Urmărește rezultatele echipei pentru <strong>{{ $perioadaLabel ?? 'perioada selectată' }}</strong> și deschide rapid profilul fiecărui operator.</p>
-    </div>
-  </section>
+  <header class="page-heading">
+    <h1>Operatori</h1>
+    <p>Rezultatele echipei pentru {{ $perioadaLabel ?? 'perioada selectată' }}.</p>
+  </header>
 
   @if(session('success'))
   <div class="operatori-alert operatori-alert-success">
@@ -31,10 +29,18 @@
   @endif
 
   <section class="operatori-overview-grid" aria-label="Rezumat performanță">
-    <div class="operatori-overview-stat"><span>Vânzări fără TVA</span><strong>{{ number_format($totalVanzari, 0, ',', '.') }} <small>MDL</small></strong></div>
-    <div class="operatori-overview-stat"><span>Profit total</span><strong class="is-profit">{{ number_format($totalProfit, 0, ',', '.') }} <small>MDL</small></strong></div>
-    <div class="operatori-overview-stat"><span>Comenzi procesate</span><strong>{{ number_format($totalComenzi, 0, ',', '.') }}</strong></div>
-    <div class="operatori-overview-stat"><span>Cel mai bun rezultat</span><strong class="is-name">{{ $topOperator['nume'] ?? '—' }}</strong></div>
+    <div class="operatori-overview-stat">
+      @include('partials.line-icon', ['icon' => 'cart-shopping'])
+      <span>Vânzări fără TVA</span><strong>{{ number_format($totalVanzari, 0, ',', '.') }} <small>MDL</small></strong></div>
+    <div class="operatori-overview-stat">
+      @include('partials.line-icon', ['icon' => 'coins'])
+      <span>Profit total</span><strong class="is-profit">{{ number_format($totalProfit, 0, ',', '.') }} <small>MDL</small></strong></div>
+    <div class="operatori-overview-stat">
+      @include('partials.line-icon', ['icon' => 'receipt'])
+      <span>Comenzi procesate</span><strong>{{ number_format($totalComenzi, 0, ',', '.') }}</strong></div>
+    <div class="operatori-overview-stat">
+      @include('partials.line-icon', ['icon' => 'users'])
+      <span>Lider la vânzări</span><strong class="is-name">{{ $topOperator['nume'] ?? '—' }}</strong></div>
   </section>
 
   <form method="get" action="{{ route('operatori') }}" class="operatori-filter-form operatori-filter-panel">
@@ -74,17 +80,17 @@
       <div class="operatori-ranking-heading">
         <div>
           <h2 id="operatori-ranking-title">Clasament după vânzări</h2>
-          <p>Compară direct contribuția fiecărui operator la rezultatul echipei.</p>
+          <p>Ponderea fiecărui operator în vânzările echipei.</p>
         </div>
         <span>{{ $perioadaLabel }}</span>
       </div>
       <ol class="operatori-ranking-list">
         @foreach($chartData1c as $index => $d)
-        @php $width = max(4, round(($d['vanzari_fara_tva'] / $maxVanzari) * 100, 1)); @endphp
+        @php $width = max(0, round(($d['vanzari_fara_tva'] / $maxVanzari) * 100, 1)); @endphp
         <li class="operatori-ranking-item">
           <span class="operatori-ranking-position">{{ $index + 1 }}</span>
           <div class="operatori-ranking-main">
-            <div class="operatori-ranking-label"><strong>{{ $d['nume'] }}</strong><span>{{ $d['procent'] }}% din vânzările echipei</span></div>
+            <div class="operatori-ranking-label"><strong>{{ $d['nume'] }}</strong><span>{{ $d['procent'] }}% din total</span></div>
             <div class="operatori-ranking-track" aria-hidden="true"><span style="width: {{ $width }}%"></span></div>
           </div>
           <strong class="operatori-ranking-value">{{ number_format($d['vanzari_fara_tva'], 0, ',', '.') }} <small>MDL</small></strong>
@@ -127,11 +133,11 @@
               <td>
                 <a href="{{ $detailUrl }}" class="operatori-name-link operatori-person-link">{{ $op['nume'] }}</a>
               </td>
-              <td class="tc">{{ number_format($op['vanzari_fara_tva'], 2, ',', '.') }} MDL</td>
-              <td class="tc">{{ number_format($op['vanzari_cu_tva'], 2, ',', '.') }} MDL</td>
-              <td class="tc operatori-profit">{{ number_format($op['profit'], 2, ',', '.') }} MDL</td>
-              <td class="tc">{{ number_format($op['nr_comenzi'], 0, ',', '.') }}</td>
-              <td class="tc">{{ number_format($op['cec_mediu'] ?? 0, 2, ',', '.') }} MDL</td>
+              <td data-label="Vânzări fără TVA" class="tc">{{ number_format($op['vanzari_fara_tva'], 2, ',', '.') }} MDL</td>
+              <td data-label="Vânzări cu TVA" class="tc">{{ number_format($op['vanzari_cu_tva'], 2, ',', '.') }} MDL</td>
+              <td data-label="Profit" class="tc operatori-profit">{{ number_format($op['profit'], 2, ',', '.') }} MDL</td>
+              <td data-label="Comenzi" class="tc">{{ number_format($op['nr_comenzi'], 0, ',', '.') }}</td>
+              <td data-label="CEC mediu" class="tc">{{ number_format($op['cec_mediu'] ?? 0, 2, ',', '.') }} MDL</td>
               @if(auth()->check() && in_array(strtolower(trim(auth()->user()->role ?? '')), ['admin', 'administrator']))
               <td class="tc operatori-actions">
                 <form action="{{ route('operatori.toggle-activ') }}" method="post" class="operatori-form-inline" onsubmit="return confirm('Dezactivezi acest operator? Nu va mai apărea în listă.');">
@@ -153,7 +159,7 @@
   <div class="operatori-card operatori-card-empty">
     <i class="fas fa-database"></i>
     <p>Nu există date pentru operatori.</p>
-    <p class="operatori-empty-hint">Adaugă sau încarcă date pentru a vedea graficele.</p>
+    <p class="operatori-empty-hint">Încearcă o altă lună sau un alt an.</p>
   </div>
   @endif
 
@@ -177,6 +183,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ url('css/operatori.css') }}?v={{ @filemtime(public_path('css/operatori.css')) ?: 0 }}">
+<link rel="stylesheet" href="{{ asset('css/operator-glass.css') }}?v={{ filemtime(public_path('css/operator-glass.css')) }}">
 @endpush
 
 @push('scripts')

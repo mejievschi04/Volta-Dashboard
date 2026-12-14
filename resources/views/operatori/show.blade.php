@@ -6,6 +6,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ url('css/operatori.css') }}?v={{ @filemtime(public_path('css/operatori.css')) ?: 0 }}">
+<link rel="stylesheet" href="{{ asset('css/operator-glass.css') }}?v={{ filemtime(public_path('css/operator-glass.css')) }}">
 @endpush
 
 @section('content')
@@ -50,7 +51,7 @@
       @endif
       <div class="operatori-detail-name-wrap">
         <h1 class="operatori-detail-title">{{ $date['nume'] }}</h1>
-        <span class="operatori-profile-subtitle"><i class="fas fa-database" aria-hidden="true"></i> Date sincronizate din 1C · actualizat pentru perioada selectată</span>
+        <span class="operatori-profile-subtitle">Rezultate din 1C</span>
       </div>
     </div>
     @include('operatori.partials.hero-plan-bonus', ['plan' => $planIndividual ?? null, 'bonus' => $bonusVanzari ?? null])
@@ -85,14 +86,14 @@
           <div class="operatori-stat-row operatori-stat-row--delivery">
             <div class="operatori-stat-icon"><i class="fas fa-truck" aria-hidden="true"></i></div>
             <div class="operatori-stat-row-body">
-              <div class="operatori-stat-label">Livrări (luna curentă)</div>
+              <div class="operatori-stat-label">Livrări</div>
               <div class="operatori-stat-value operatori-stat-value--delivery">{{ $nrLivrariLunaCurenta ?? 0 }}</div>
             </div>
           </div>
           <div class="operatori-stat-row operatori-stat-row--pickup">
             <div class="operatori-stat-icon"><i class="fas fa-store" aria-hidden="true"></i></div>
             <div class="operatori-stat-row-body">
-              <div class="operatori-stat-label">Pick-up (luna curentă)</div>
+              <div class="operatori-stat-label">Pick-up</div>
               <div class="operatori-stat-value operatori-stat-value--pickup">{{ $pickupLunaCurenta ?? 0 }}</div>
             </div>
           </div>
@@ -145,8 +146,8 @@
 
       @if($vanzariLunare1c->count() > 0)
       <div class="operatori-content-card">
-        <h2 class="operatori-section-title">Evoluția vânzărilor</h2>
-        <div class="operatori-chart-wrap"><canvas id="vanzariChartMe"></canvas></div>
+        <h2 class="operatori-section-title">Vânzări lunare fără TVA</h2>
+        <div class="operatori-chart-wrap"><canvas id="operatorSales" role="img" aria-label="Vânzări lunare fără TVA, în MDL. Valorile sunt în tabelul următor."></canvas></div>
       </div>
       <div class="operatori-content-card">
         <h2 class="operatori-section-title">Vânzări pe luni</h2>
@@ -172,15 +173,15 @@
               @foreach($vanzariLunare1c as $luna)
               <tr>
                 <td class="operatori-monthly-sales-table__month">{{ $luna->luna_label }}</td>
-                <td class="tc">{{ $luna->comenzi }}</td>
-                <td class="tc operatori-monthly-sales-table__amount">{{ number_format($luna->vanzari_luna, 2, ',', '.') }} MDL</td>
-                <td class="tc operatori-monthly-sales-table__amount">{{ number_format($luna->vanzari_cu_tva, 2, ',', '.') }} MDL</td>
-                <td class="tc operatori-monthly-sales-table__amount">{{ number_format($luna->cec_mediu ?? 0, 2, ',', '.') }} MDL</td>
-                <td class="tc operatori-profit operatori-monthly-sales-table__amount">{{ number_format($luna->profit, 2, ',', '.') }} MDL</td>
-                <td class="tc operatori-monthly-sales-table__amount">{{ number_format($luna->bonus ?? 0, 2, ',', '.') }} MDL</td>
+                <td data-label="Comenzi" class="tc">{{ $luna->comenzi }}</td>
+                <td data-label="Vânzări (fără TVA)" class="tc operatori-monthly-sales-table__amount">{{ number_format($luna->vanzari_luna, 2, ',', '.') }} MDL</td>
+                <td data-label="Vânzări (cu TVA)" class="tc operatori-monthly-sales-table__amount">{{ number_format($luna->vanzari_cu_tva, 2, ',', '.') }} MDL</td>
+                <td data-label="Cec mediu" class="tc operatori-monthly-sales-table__amount">{{ number_format($luna->cec_mediu ?? 0, 2, ',', '.') }} MDL</td>
+                <td data-label="Profit" class="tc operatori-profit operatori-monthly-sales-table__amount">{{ number_format($luna->profit, 2, ',', '.') }} MDL</td>
+                <td data-label="Bonus ({{ \App\Support\BonusVanzari::procentLabel() }})" class="tc operatori-monthly-sales-table__amount">{{ number_format($luna->bonus ?? 0, 2, ',', '.') }} MDL</td>
                 @if($arePlan)
-                <td class="tc operatori-monthly-sales-table__amount">{{ $luna->plan_individual !== null ? number_format($luna->plan_individual, 2, ',', '.') . ' MDL' : '—' }}</td>
-                <td class="tc">@include('operatori.partials.plan-pct', ['pct' => $luna->indeplinire_plan])</td>
+                <td data-label="Plan" class="tc operatori-monthly-sales-table__amount">{{ $luna->plan_individual !== null ? number_format($luna->plan_individual, 2, ',', '.') . ' MDL' : '—' }}</td>
+                <td data-label="Îndeplinire" class="tc">@include('operatori.partials.plan-pct', ['pct' => $luna->indeplinire_plan])</td>
                 @endif
               </tr>
               @endforeach
@@ -193,98 +194,7 @@
   </div>
 
   @if($vanzariLunare1c->count() > 0)
-  @push('scripts')
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const canvas = document.getElementById('vanzariChartMe');
-    if (!canvas) return;
-    const vanzariLunare = @json($vanzariLunare1c->sortBy('luna')->values());
-    const labels = vanzariLunare.map(function(v) { return v.luna_label || v.luna; });
-    const data = vanzariLunare.map(function(v) { return parseFloat(v.vanzari_luna) || 0; });
-    var chartOptions = (function() {
-      if (typeof VoltaChartTheme !== 'undefined') {
-        return VoltaChartTheme.cartesianDefaults({
-          plugins: {
-            tooltip: Object.assign({}, VoltaChartTheme.tooltip(), {
-              titleColor: VoltaChartTheme.colors.brand,
-              bodyColor: VoltaChartTheme.colors.textPrimary,
-              callbacks: {
-                label: function(ctx) {
-                  return 'Vânzări: ' + new Intl.NumberFormat('ro-RO', { minimumFractionDigits: 2 }).format(ctx.parsed.y) + ' MDL';
-                }
-              }
-            }),
-          },
-          scales: {
-            x: { ticks: { maxRotation: 45, minRotation: 0 } },
-            y: {
-              ticks: {
-                callback: function(v) {
-                  return new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 0 }).format(v) + ' MDL';
-                }
-              }
-            }
-          }
-        });
-      }
-      return {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-          legend: { labels: { color: '#e2e8f0', font: { size: 12 } } },
-          tooltip: {
-            backgroundColor: 'rgba(30,41,59,0.96)',
-            titleColor: '#FFEE00',
-            bodyColor: '#f8fafc',
-            borderColor: '#334155',
-            borderWidth: 1,
-            padding: 12,
-            cornerRadius: 10,
-            callbacks: {
-              label: function(ctx) {
-                return 'Vânzări: ' + new Intl.NumberFormat('ro-RO', { minimumFractionDigits: 2 }).format(ctx.parsed.y) + ' MDL';
-              }
-            }
-          }
-        },
-        scales: {
-          x: { ticks: { color: '#cbd5e1', maxRotation: 45 }, grid: { color: 'rgba(148,163,184,0.12)', drawBorder: false } },
-          y: {
-            ticks: {
-              color: '#cbd5e1',
-              callback: function(v) { return new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 0 }).format(v) + ' MDL'; }
-            },
-            grid: { color: 'rgba(148,163,184,0.12)', drawBorder: false },
-            beginAtZero: true
-          }
-        }
-      };
-    })();
-    new Chart(canvas.getContext('2d'), {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: 'Vânzări (fără TVA) MDL',
-          data: data,
-          borderColor: '#FFEE00',
-          backgroundColor: 'rgba(255, 238, 0, 0.12)',
-          borderWidth: 3,
-          tension: 0.4,
-          fill: true,
-          pointRadius: 4,
-          pointBackgroundColor: '#FFEE00',
-          pointBorderColor: '#fff',
-          pointBorderWidth: 2
-        }]
-      },
-      options: chartOptions
-    });
-  });
-  </script>
-  @endpush
+  @include('operatori.partials.sales-chart')
   @endif
 @else
   <div class="operatori-card operatori-card-empty" style="margin-top: 20px;">

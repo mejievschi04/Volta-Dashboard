@@ -20,37 +20,9 @@
   $lunaCurentaLabel = ($luniNumeKpi[(int) now()->format('n')] ?? '') . ' ' . now()->format('Y');
 @endphp
 
-<section class="operator-team-kpi" aria-label="KPI echipă">
-  <div class="operator-team-kpi-header">
-    <div class="operator-team-kpi-heading">
-      <h2><i class="fas fa-users" aria-hidden="true"></i> KPI echipă</h2>
-      <p class="operator-team-kpi-subtitle">Performanța întregii echipe — luna curentă</p>
-    </div>
-    <span class="operator-team-kpi-badge" id="operator-kpi-month-label">{{ $lunaCurentaLabel }}</span>
-  </div>
-  <div class="kpi-grid operator-team-kpi-grid">
-    <div class="card">
-      <h4>Vânzări fără TVA</h4>
-      <div class="value" id="operator-vanzari-luna">-</div>
-    </div>
-    <div class="card">
-      <h4>Plan luna curentă</h4>
-      <div class="value" id="operator-plan-luna">-</div>
-    </div>
-    <div class="card">
-      <h4>Progres plan</h4>
-      <div class="value" id="operator-progres-plan">-</div>
-    </div>
-    <div class="card">
-      <h4>Prognoză plan</h4>
-      <div class="value" id="operator-prognoza-plan">-</div>
-    </div>
-  </div>
-</section>
-
 @if($date)
   @php
-    $lunaCurenta = now()->format('Y-m');
+    $lunaCurenta = $lunaCurentaKpi;
     $lunaCurentaData = $vanzariLunare1c->firstWhere('luna', $lunaCurenta);
     $heroCover = (isset($operatorRecord) && $operatorRecord && $operatorRecord->photo_coperta_url)
       ? $operatorRecord->photo_coperta_url
@@ -69,8 +41,8 @@
       ['icon' => 'fa-shopping-cart', 'accent' => 'blue', 'label' => 'Vânzări (fără TVA)', 'value' => ($lunaCurentaData ? number_format($lunaCurentaData->vanzari_luna, 2, ',', '.') : '0,00') . ' MDL'],
       ['icon' => 'fa-trophy', 'accent' => 'green', 'label' => 'Profit', 'value' => ($lunaCurentaData ? number_format($lunaCurentaData->profit, 2, ',', '.') : '0,00') . ' MDL'],
       ['icon' => 'fa-list', 'accent' => 'brand', 'label' => 'Comenzi', 'value' => (string) ($lunaCurentaData ? (int) $lunaCurentaData->comenzi : 0)],
-      ['icon' => 'fa-truck', 'accent' => 'orange', 'label' => 'Livrări (luna curentă)', 'value' => (string) ($nrLivrariLunaCurenta ?? 0)],
-      ['icon' => 'fa-store', 'accent' => 'violet', 'label' => 'Pick-up (luna curentă)', 'value' => (string) ($pickupLunaCurenta ?? 0)],
+      ['icon' => 'fa-truck', 'accent' => 'orange', 'label' => 'Livrări', 'value' => (string) ($nrLivrariLunaCurenta ?? 0)],
+      ['icon' => 'fa-store', 'accent' => 'violet', 'label' => 'Pick-up', 'value' => (string) ($pickupLunaCurenta ?? 0)],
     ];
 
     $totalStats = [
@@ -89,25 +61,26 @@
   <section class="operator-me-page">
     <header class="operator-me-hero @if($heroCover) operator-me-hero--with-cover @endif" @if($heroCover) style="background-image: url('{{ $heroCover }}');" @endif>
       <div class="operator-me-hero__overlay"></div>
-      @include('operatori.partials.hero-plan-bonus', ['plan' => $planIndividual ?? null, 'bonus' => $bonusVanzari ?? null])
       <div class="operator-me-hero__identity">
         @if($heroAvatar)
           <div class="operator-me-avatar" style="background-image: url('{{ $heroAvatar }}');"></div>
         @else
-          <div class="operator-me-avatar operator-me-avatar--initial">{{ strtoupper(mb_substr($date['nume'], 0, 1)) }}</div>
+          <div class="operator-me-avatar operator-me-avatar--initial">{{ mb_strtoupper(mb_substr($date['nume'], 0, 1)) }}</div>
         @endif
         <div class="operator-me-hero__copy">
           <h1 class="operator-me-title">{{ $date['nume'] }}</h1>
           <div class="operator-me-hero__badges">
-            <span class="operator-me-badge"><i class="fas fa-database" aria-hidden="true"></i> Rezultate pentru perioada selectată</span>
+            <span class="operator-me-badge">Datele mele</span>
             @if(isset($operatorRecord) && $operatorRecord)
-            <a href="{{ route('setari') }}#poze" class="operator-me-link"><i class="fas fa-cog" aria-hidden="true"></i> Poze în Setări</a>
+            <a href="{{ route('setari') }}#poze" class="operator-me-link">@include('partials.line-icon', ['icon'=>'cog']) Schimbă pozele</a>
             @endif
           </div>
         </div>
       </div>
+      @include('operatori.partials.hero-plan-bonus', ['plan' => $planIndividual ?? null, 'bonus' => $bonusVanzari ?? null])
     </header>
 
+    @include('operatori.partials.team-kpi')
     <div class="operator-me-grid">
       <aside class="operator-me-sidebar">
         <article class="operator-me-card">
@@ -141,9 +114,9 @@
 
         @if($vanzariLunare1c->count() > 0)
         <article class="operator-me-card">
-          <h2 class="operator-me-card__title"><i class="fas fa-wave-square" aria-hidden="true"></i> Vânzări pe luni (fără TVA)</h2>
+          <h2 class="operator-me-card__title"><i class="fas fa-wave-square" aria-hidden="true"></i> Vânzări lunare fără TVA</h2>
           <div class="operator-me-chart-wrap">
-            <canvas id="vanzariChartMe"></canvas>
+            <canvas id="operatorSales" role="img" aria-label="Vânzări lunare fără TVA, în MDL. Valorile sunt în tabelul următor."></canvas>
           </div>
         </article>
 
@@ -169,13 +142,13 @@
                 @foreach($vanzariLunare1c as $luna)
                 <tr>
                   <td>{{ $luna->luna_label }}</td>
-                  <td>{{ $luna->comenzi }}</td>
-                  <td>{{ number_format($luna->vanzari_luna, 2, ',', '.') }} MDL</td>
-                  <td class="operator-me-table__profit">{{ number_format($luna->profit, 2, ',', '.') }} MDL</td>
-                  <td>{{ number_format($luna->bonus ?? 0, 2, ',', '.') }} MDL</td>
+                  <td data-label="Comenzi">{{ $luna->comenzi }}</td>
+                  <td data-label="Vânzări (fără TVA)">{{ number_format($luna->vanzari_luna, 2, ',', '.') }} MDL</td>
+                  <td data-label="Profit" class="operator-me-table__profit">{{ number_format($luna->profit, 2, ',', '.') }} MDL</td>
+                  <td data-label="Bonus ({{ \App\Support\BonusVanzari::procentLabel() }})">{{ number_format($luna->bonus ?? 0, 2, ',', '.') }} MDL</td>
                   @if($arePlan)
-                  <td>{{ $luna->plan_individual !== null ? number_format($luna->plan_individual, 2, ',', '.') . ' MDL' : '—' }}</td>
-                  <td>@include('operatori.partials.plan-pct', ['pct' => $luna->indeplinire_plan])</td>
+                  <td data-label="Plan">{{ $luna->plan_individual !== null ? number_format($luna->plan_individual, 2, ',', '.') . ' MDL' : '—' }}</td>
+                  <td data-label="Îndeplinire">@include('operatori.partials.plan-pct', ['pct' => $luna->indeplinire_plan])</td>
                   @endif
                 </tr>
                 @endforeach
@@ -189,77 +162,10 @@
   </section>
 
   @if($vanzariLunare1c->count() > 0)
-  @push('scripts')
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const canvas = document.getElementById('vanzariChartMe');
-    if (!canvas) return;
-    const vanzariLunare = @json($vanzariLunare1c->sortBy('luna')->values());
-    const labels = vanzariLunare.map(function(v) { return v.luna_label || v.luna; });
-    const data = vanzariLunare.map(function(v) { return parseFloat(v.vanzari_luna) || 0; });
-
-    const options = (typeof VoltaChartTheme !== 'undefined')
-      ? VoltaChartTheme.cartesianDefaults({
-          animation: false,
-          plugins: {
-            legend: { display: true, labels: { color: VoltaChartTheme.colors.textSecondary } },
-            tooltip: Object.assign({}, VoltaChartTheme.tooltip(), {
-              callbacks: {
-                label: function(ctx) {
-                  return 'Vânzări: ' + new Intl.NumberFormat('ro-RO', { minimumFractionDigits: 2 }).format(ctx.parsed.y) + ' MDL';
-                }
-              }
-            }),
-          },
-          scales: {
-            x: { grid: VoltaChartTheme.gridLines({ borderDash: [] }) },
-            y: {
-              grid: VoltaChartTheme.gridLines({ borderDash: [] }),
-              ticks: Object.assign({}, VoltaChartTheme.ticks(10, 12), {
-                callback: function(v) { return new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 0 }).format(v) + ' MDL'; }
-              }),
-              beginAtZero: true,
-            }
-          }
-        })
-      : {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: false,
-          plugins: { legend: { labels: { color: '#e2e8f0' } } },
-          scales: {
-            x: { ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-            y: { ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(255,255,255,0.06)' }, beginAtZero: true }
-          }
-        };
-
-    new Chart(canvas.getContext('2d'), {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: 'Vânzări (fără TVA) MDL',
-          data: data,
-          borderColor: '#FFEE00',
-          backgroundColor: 'rgba(255, 238, 0, 0.12)',
-          borderWidth: 2.25,
-          tension: 0.2,
-          fill: true,
-          pointRadius: 3,
-          pointHoverRadius: 5,
-          pointBackgroundColor: '#FFEE00',
-          pointBorderColor: '#F8FAFC',
-          pointBorderWidth: 1
-        }]
-      },
-      options: options
-    });
-  });
-  </script>
-  @endpush
+  @include('operatori.partials.sales-chart')
   @endif
 @else
+  @include('operatori.partials.team-kpi')
   <div class="operator-me-empty">
     <i class="fas fa-database" aria-hidden="true"></i>
     <p class="operator-me-empty__title">Nu există date pentru contul tău</p>
@@ -279,9 +185,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function formatValue(value, suffix) {
     const suffixHtml = suffix
-      ? '<span style="font-size:18px;color:var(--muted);font-weight:600;margin-left:4px;">' + suffix + '</span>'
+      ? '<span class="team-unit">' + suffix + '</span>'
       : '';
-    return '<span style="display:inline-flex;align-items:baseline;flex-wrap:wrap;">' + formatNumber(value) + suffixHtml + '</span>';
+    return '<span class="team-number">' + formatNumber(value) + suffixHtml + '</span>';
   }
 
   async function loadTeamKpi() {

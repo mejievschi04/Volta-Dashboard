@@ -13,15 +13,16 @@
 
 @section('content')
 <div class="rapoarte-page" data-rapoarte-ui="luni-perioada-v3">
-  <p class="rapoarte-lead">
-    Compară două luni. Bifează <strong>Perioadă</strong> doar dacă vrei intervale de luni (de la – până la).
-  </p>
+  <header class="page-heading">
+    <h1>Rapoarte</h1>
+    <p>Compară vânzările, profitul și conversia între două luni sau intervale.</p>
+  </header>
 
   <div class="rapoarte-filters" id="rapoarteFilters" data-mode="months">
     <div class="rapoarte-filters-toolbar">
       <label class="rapoarte-period-toggle" for="usePeriodMode">
-        <input type="checkbox" id="usePeriodMode" name="use_period_mode" value="1">
-        <span><i class="fas fa-calendar-week" aria-hidden="true"></i> Perioadă</span>
+        <input type="checkbox" role="switch" id="usePeriodMode" name="use_period_mode" value="1">
+        <span>Compară intervale</span>
       </label>
     </div>
 

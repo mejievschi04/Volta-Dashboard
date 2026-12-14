@@ -4,21 +4,14 @@
 
 @section('content')
 <div class="rapoarte-page raport-lunar-page">
-  <header class="raport-lunar-hero">
-    <div class="raport-lunar-hero__badge" aria-hidden="true">
-      <i class="fas fa-file-contract"></i>
-    </div>
-    <div class="raport-lunar-hero__text">
-      <h1 class="raport-lunar-title">Raport lunar centru de apeluri</h1>
-      <p class="raport-lunar-intro">
-        Aceeași logică ca în Excelul analizat: <strong>pondere chaturi</strong> = chaturi operator / Σ chaturi (afișat în %);
-        <strong>pondere apeluri</strong> = apeluri / Σ apeluri (afișat în %);
-        <strong>aport activitate</strong> = (chaturi + apeluri operator) / (Σ chaturi + Σ apeluri), afișat ca procent;
-        <strong>aport vânzări</strong> = vânzări fără TVA operator / Σ vânzări (doar operatorii afișați), afișat ca procent;
-        <strong>îndeplinire plan</strong> = vânzări fără TVA operator / plan individual setat pentru luna respectivă.
-        În raport intră <strong>doar operatorii marcați activi</strong> în pagina Operatori și prezenți în KPI 1C pentru luna aleasă.
-      </p>
-    </div>
+  <header class="page-heading">
+    <h1>Raport lunar</h1>
+    <p>Centrul de apeluri · Operatori activi cu date în 1C pentru luna aleasă.</p>
+    <details class="report-method">
+      <summary>Cum se calculează indicatorii?</summary>
+      <p>Ponderea chaturilor și cea a apelurilor compară activitatea fiecărui operator cu totalul pentru canalul respectiv. Aportul la activitate include ambele canale.</p>
+      <p>Aportul la vânzări reprezintă procentul din vânzările fără TVA ale operatorilor afișați. Îndeplinirea planului compară vânzările fără TVA cu planul individual al lunii.</p>
+    </details>
   </header>
 
   <div class="raport-lunar-toolbar-card">
